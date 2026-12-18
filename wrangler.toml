@@ -8,7 +8,7 @@ keep_vars = true
 [[d1_databases]]
 binding = "DB"
 database_name = "novadeck-db"
-database_id = "REPLACE_WITH_YOUR_NEW_D1_DATABASE_ID"
+database_id = "a5ecaca5-4a6f-40b1-b7ef-c45beff22fd7"
 
 [[durable_objects.bindings]]
 name = "CHAT_ROOM"

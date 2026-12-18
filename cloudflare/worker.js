@@ -2281,6 +2281,58 @@ export default {
 
 
     try {
+      // ALLOWLISTED EXTERNAL GAME ASSETS. These fixed upstreams are used by BeamNG and KSP.
+      // This is deliberately not an open proxy: callers can choose only a provider and a safe relative path.
+      if (url.pathname.startsWith('/game-external/')) {
+        if (!['GET','HEAD'].includes(request.method)) {
+          return new Response('Method not allowed.', { status: 405, headers: cors });
+        }
+        let parts;
+        try { parts = url.pathname.slice('/game-external/'.length).split('/').map(decodeURIComponent); }
+        catch (_) { return new Response('Invalid game asset path.', { status: 400, headers: cors }); }
+        const suppliedToken = parts.shift() || '';
+        const provider = parts.shift() || '';
+        const pathParts = parts;
+        if (!pathParts.length || pathParts.some(part => !part || part === '.' || part === '..' || part.includes('/') || part.includes('\\\\') || part.includes('\\0'))) {
+          return new Response('Game asset path is not allowed.', { status: 400, headers: cors });
+        }
+        const upstreamBases = {
+          beamng: 'https://huggingface.co/datasets/gjejma/cars/resolve/main/packs/',
+          kspraw: 'https://raw.githubusercontent.com/AlexBoops/ksp-port/main/',
+          kspcdn: 'https://cdn.jsdelivr.net/gh/AlexBoops/ksp-port@main/'
+        };
+        const upstreamBase = upstreamBases[provider];
+        if (!upstreamBase || pathParts.join('/').length > 1200) {
+          return new Response('Unknown game asset provider or invalid path.', { status: 400, headers: cors });
+        }
+        const authUrl = new URL(request.url);
+        authUrl.searchParams.set('token', suppliedToken);
+        const user = await currentUser(request, authUrl, env);
+        if (!user) return new Response('Please sign in to NOVADECK before loading game files.', { status: 401, headers: cors });
+        const upstreamUrl = new URL(pathParts.map(encodeURIComponent).join('/'), upstreamBase);
+        const upstreamHeaders = new Headers();
+        const range = request.headers.get('Range');
+        if (range) upstreamHeaders.set('Range', range);
+        const upstream = await fetch(upstreamUrl.toString(), {
+          method: request.method,
+          headers: upstreamHeaders,
+          redirect: 'follow'
+        });
+        const headers = new Headers(cors);
+        headers.set('Content-Type', upstream.headers.get('content-type') || 'application/octet-stream');
+        headers.set('Cache-Control', 'public, max-age=60');
+        headers.set('X-Content-Type-Options', 'nosniff');
+        for (const name of ['content-length','content-range','accept-ranges','etag','last-modified']) {
+          const value = upstream.headers.get(name);
+          if (value) headers.set(name, value);
+        }
+        return new Response(request.method === 'HEAD' ? null : upstream.body, {
+          status: upstream.status,
+          statusText: upstream.statusText,
+          headers
+        });
+      }
+
       // GAME ASSET PROXY: fetch game files through NOVADECK so the browser does not
       // need CORS permission from the game's external host (for example GitHub Pages).
       if (url.pathname.startsWith('/game-proxy/')) {

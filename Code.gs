@@ -18,7 +18,7 @@ function doGet() {
 function apiRequest(method, path, payload, token) {
   method = String(method || 'GET').toUpperCase();
   path = String(path || '');
-  if (!/^\/(auth|admin|status|health|search|browse)(\/|\?|$)/.test(path)) {
+  if (!/^\/(auth|admin|status|health|search|browse|chat)(\/|\?|$)/.test(path)) {
     throw new Error('API path is not allowed.');
   }
   if (!['GET', 'POST', 'PUT', 'PATCH', 'DELETE'].includes(method)) {

@@ -11,7 +11,7 @@ A clean, minimal game platform foundation. This repository is a fresh NOVADECK p
   - Maintenance mode with admin bypass.
   - Safe public-site browsing proxy and search routes.
   - Game asset hosting route that reads game packages from the existing `ppoopy1238-ux/slyr-games` repository.
-  - Ephemeral WebSocket chat through a Durable Object.
+  - Persistent community chat, friend requests, and private messages stored in D1.
 - Fresh D1 schema and Cloudflare deployment configuration.
 
 The old Sublevel page layout and its frontend have **not** been copied. NOVADECK will get its own interface and connect to these backend functions.
@@ -22,13 +22,14 @@ The old Sublevel page layout and its frontend have **not** been copied. NOVADECK
 - `assets/css/theme.css` — minimal light/dark theme.
 - `assets/js/theme.js` — appearance preference controller.
 - `cloudflare/worker.js` — API and backend routes.
-- `cloudflare/schema.sql` — required D1 tables.
+- `cloudflare/schema.sql` — complete D1 schema for new installations.
+- `cloudflare/chat-migration.sql` — additive chat migration for an existing NOVADECK database.
 - `wrangler.toml` — Worker and D1/ Durable Object bindings.
 
 ## Cloudflare setup
 
 1. Create a **new** Cloudflare D1 database named `novadeck-db`. Do not point NOVADECK at Sublevel's existing database.
-2. Apply `cloudflare/schema.sql` to the new database using the D1 console or Wrangler.
+2. For a brand-new database, apply `cloudflare/schema.sql`. For the existing NOVADECK database, apply `cloudflare/chat-migration.sql` once; it adds chat tables without deleting accounts or settings.
 3. Copy the new database ID into `wrangler.toml`.
 4. Deploy the Worker from this repository with Wrangler.
 5. Add these Worker secrets:
@@ -47,7 +48,9 @@ After the first admin account is created, rotate/remove the bootstrap password s
 - `GET /admin/overview`, `GET /admin/users`, `POST /admin/invites`, invite management routes, user status controls, audit and settings routes
 - `GET /search`, `GET /browse`
 - `GET /games/...`
-- `GET /chat/connect` (WebSocket upgrade)
+- `GET /chat/bootstrap`, `GET /chat/users`, `POST /chat/friend-requests`, `POST /chat/friend-requests/:id/respond`, `POST /chat/dm/open`
+- `GET/POST /chat/public/messages`, `GET/POST /chat/conversations/:id/messages`, `POST /chat/conversations/:id/read`
+- `GET /chat/connect` (legacy WebSocket route; the new interface uses persistent D1-backed chat APIs)
 
 Registration requires an invitation code. The initial admin can create invite codes through the admin API.
 
@@ -90,4 +93,4 @@ The Apps Script server makes requests to the NOVADECK Worker using `UrlFetchApp`
 - Registration requires an invitation code. The administrator can generate one from the Admin page after signing in.
 - The game catalog currently lists games that have both a top-level HTML entry file and a compatible `sw.js` in their game folder. The Worker currently serves game files from `ports/` in `slyr-games`; it does not download ZIPs or unpack game archives.
 - Changes committed to GitHub do not automatically update an existing Apps Script project unless you manually copy the updated files into Apps Script, or set up a separate sync workflow. Cloudflare's GitHub connection deploys the Worker, not the Apps Script web app.
-- The Apps Script interface is an initial working integration. Live chat, maintenance/announcement UI, richer game details, and account-management actions are not yet included in this Google Apps Script frontend.
+- Chat is now available in the Google Apps Script interface: a persistent public room, username search, friend requests, private conversations, message history, and unread indicators. It refreshes periodically rather than using a live WebSocket; D1 is the permanent message store.

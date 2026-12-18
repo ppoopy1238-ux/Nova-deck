@@ -2878,7 +2878,7 @@ export default {
         return json({ok:true},201,cors);
       }
 
-      const responseMatch=url.pathname.match(/^\\/chat\\/friend-requests\\/([a-f0-9-]+)\\/respond$/i);
+      const responseMatch=url.pathname.match(/^\/chat\/friend-requests\/([a-f0-9-]+)\/respond$/i);
       if(responseMatch&&request.method==='POST'){
         const action=String(body.action||'');
         if(!['accept','decline'].includes(action))return json({error:'Choose accept or decline.'},400,cors);
@@ -2916,8 +2916,8 @@ export default {
         return json({ok:true,id:result.meta?.last_row_id||null},201,cors);
       }
 
-      const messagesMatch=url.pathname.match(/^\\/chat\\/conversations\\/([^/]+)\\/messages$/);
-      const readMatch=url.pathname.match(/^\\/chat\\/conversations\\/([^/]+)\\/read$/);
+      const messagesMatch=url.pathname.match(/^\/chat\/conversations\/([^/]+)\/messages$/);
+      const readMatch=url.pathname.match(/^\/chat\/conversations\/([^/]+)\/read$/);
       if(messagesMatch&&['GET','POST'].includes(request.method)){
         const id=decodeURIComponent(messagesMatch[1]);
         const member=await env.DB.prepare('SELECT 1 AS ok FROM conversation_members WHERE conversation_id=? AND user_id=?').bind(id,user.id).first();

@@ -2268,7 +2268,7 @@ export default {
 
   }
 // Only allow GET and HEAD for the remaining proxy routes.
-    if (!['GET', 'HEAD'].includes(request.method)) {
+    if (!['GET', 'HEAD'].includes(request.method) && !url.pathname.startsWith('/chat/')) {
 
       return json({
 

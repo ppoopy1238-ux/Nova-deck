@@ -12,6 +12,6 @@
     icon.textContent = theme === "dark" ? "☼" : "◐";
     document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#17191e" : "#f7f8fa");
   };
-  apply(saved || (prefersDark ? "dark" : "light"));
+  apply(saved || "dark");
   button?.addEventListener("click", () => apply(root.dataset.theme === "dark" ? "light" : "dark"));
 })();

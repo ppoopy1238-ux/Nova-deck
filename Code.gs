@@ -42,7 +42,7 @@ function apiRequest(method, path, payload, token) {
 /** Reads playable game folders from slyr-games and adds their names and artwork. */
 function getGameCatalog() {
   const cache = CacheService.getScriptCache();
-  const cached = cache.get('novadeck_game_catalog_v4');
+  const cached = cache.get('novadeck_game_catalog_v5');
   if (cached) return JSON.parse(cached);
 
   const treeResponse = UrlFetchApp.fetch(GAME_REPO_TREE, {
@@ -93,23 +93,34 @@ function getGameCatalog() {
     };
   });
 
-  // These two verified standalone entries are not standard service-worker folders.
-  // Include them explicitly from the slyr-games repository tree.
-  const treePaths = {};
-  tree.forEach(function(item) { if (item.type === 'blob') treePaths[item.path] = true; });
+  // Explicitly include these verified standalone HTML games. They do not use the
+  // standard ports/<slug>/index.html + sw.js folder layout, so folder discovery
+  // must never decide whether they appear in the library.
   const standaloneGames = [
     { id: 'beamng', name: 'BeamNG.drive', path: 'ports/beamng/index.html',
       image: 'https://cdn.akamai.steamstatic.com/steam/apps/284160/capsule_616x353.jpg',
-      category: 'Arcade', tags: ['Simulation', 'Driving'] },
+      category: 'Arcade', tags: ['Simulation', 'Driving'],
+      searchTerms: ['BeamNG', 'Beam NG', 'BeamNG Drive', 'Beam NG Drive'] },
     { id: 'kerbal', name: 'Kerbal Space Program', path: 'ports/kerbal.html',
       image: 'https://cdn.akamai.steamstatic.com/steam/apps/220200/capsule_616x353.jpg',
-      category: 'Arcade', tags: ['Simulation', 'Space'] }
+      category: 'Arcade', tags: ['Simulation', 'Space'],
+      searchTerms: ['KSP', 'Kerbal', 'Kerbal Space Program'] }
   ];
   standaloneGames.forEach(function(info) {
-    if (!treePaths[info.path] || games.some(function(game) { return game.id === info.id; })) return;
+    const existing = games.find(function(game) { return game.id === info.id; });
+    if (existing) {
+      existing.searchTerms = info.searchTerms;
+      existing.name = info.name;
+      existing.path = info.path;
+      existing.image = info.image;
+      existing.category = info.category;
+      existing.tags = info.tags;
+      return;
+    }
     games.push({
       id: info.id, name: info.name, path: info.path, image: info.image,
-      category: info.category, tags: info.tags, playable: true
+      category: info.category, tags: info.tags, searchTerms: info.searchTerms,
+      playable: true
     });
   });
 
@@ -126,7 +137,7 @@ function getGameCatalog() {
   });
 
   games.sort(function(a, b) { return a.name.localeCompare(b.name); });
-  cache.put('novadeck_game_catalog_v3', JSON.stringify(games), 21600);
+  cache.put('novadeck_game_catalog_v5', JSON.stringify(games), 21600);
   return games;
 }
 

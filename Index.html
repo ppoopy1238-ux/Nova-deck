@@ -176,7 +176,7 @@ async function fetchGameDocument(game,url,workerUrl,generation){
     const proxyBase=workerOrigin+'/game-proxy/'+encodeURIComponent(token)+'/'+encodeURIComponent(game.id)+'/';
     const actualUrl=new URL(config.start||'index.html',proxyBase).href;
     gameMessage('Loading game files through NOVADECK…');
-    gameDebugLog('info','Requesting game entry HTML through NOVADECK',actualUrl);
+    gameDebugLog('info','Requesting game entry HTML through NOVADECK',actualUrl.replace('/game-proxy/'+encodeURIComponent(token)+'/','/game-proxy/[session]/'));
     const actualResponse=await fetch(actualUrl,{method:'GET',credentials:'omit',cache:'no-store'});
     gameDebugLog(actualResponse.ok?'info':'error','Game entry response','HTTP '+actualResponse.status+' '+actualResponse.statusText+' · '+(actualResponse.headers.get('content-type')||'unknown content type'));
     if(!actualResponse.ok){const errorBody=(await actualResponse.text()).slice(0,700);gameDebugLog('error','Worker/upstream response body',errorBody||'(empty response body)');throw new Error('The game HTML could not be loaded through NOVADECK (HTTP '+actualResponse.status+'). '+errorBody);}

@@ -2370,11 +2370,20 @@ export default {
         const upstreamHeaders = new Headers();
         const range = request.headers.get('Range');
         if (range) upstreamHeaders.set('Range', range);
-        const upstream = await fetch(upstreamUrl.toString(), {
-          method: request.method === 'HEAD' ? 'HEAD' : 'GET',
-          headers: upstreamHeaders,
-          redirect: 'follow'
-        });
+        let upstream;
+        try {
+          upstream = await fetch(upstreamUrl.toString(), {
+            method: request.method === 'HEAD' ? 'HEAD' : 'GET',
+            headers: upstreamHeaders,
+            redirect: 'follow'
+          });
+        } catch (error) {
+          console.error('NOVADECK game proxy upstream fetch failed', { gameId, relativePath, upstreamUrl: upstreamUrl.toString(), error: error && error.message ? error.message : String(error) });
+          const failHeaders = new Headers(cors);
+          failHeaders.set('Content-Type', 'text/plain; charset=utf-8');
+          failHeaders.set('X-NovaDeck-Proxy-Stage', 'upstream-fetch');
+          return new Response('NOVADECK game proxy could not reach the upstream asset host: ' + (error && error.message ? error.message : String(error)), { status: 502, headers: failHeaders });
+        }
         const extension = relativePath.split('.').pop().toLowerCase();
         const mime = {
           html:'text/html; charset=utf-8', htm:'text/html; charset=utf-8',
@@ -2387,7 +2396,9 @@ export default {
           otf:'font/otf', txt:'text/plain; charset=utf-8', xml:'application/xml; charset=utf-8',
           map:'application/json'
         };
-        const headers = new Headers();
+        const headers = new Headers(cors);
+        headers.set('X-NovaDeck-Proxy-Stage', 'upstream-response');
+        headers.set('X-NovaDeck-Upstream-Status', String(upstream.status));
         headers.set('Content-Type', mime[extension] || upstream.headers.get('content-type') || 'application/octet-stream');
         headers.set('Cache-Control', 'public, max-age=60');
         headers.set('X-Content-Type-Options', 'nosniff');

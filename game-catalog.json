@@ -242,6 +242,17 @@
     "category": "Game"
   },
   {
+    "id": "beamng",
+    "name": "BeamNG.drive",
+    "path": "ports/beamng/index.html",
+    "image": "https://cdn.akamai.steamstatic.com/steam/apps/284160/capsule_616x353.jpg",
+    "tags": [
+      "Simulation",
+      "Driving"
+    ],
+    "category": "Simulation"
+  },
+  {
     "id": "bendyandtheinkmachine",
     "name": "Bendy and the Ink Machine",
     "path": "ports/bendyandtheinkmachine/index.html",
@@ -866,6 +877,17 @@
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/ktane.jpg",
     "tags": [],
     "category": "Game"
+  },
+  {
+    "id": "kerbal",
+    "name": "Kerbal Space Program",
+    "path": "ports/kerbal.html",
+    "image": "https://cdn.akamai.steamstatic.com/steam/apps/220200/capsule_616x353.jpg",
+    "tags": [
+      "Simulation",
+      "Space"
+    ],
+    "category": "Simulation"
   },
   {
     "id": "kindergarten",

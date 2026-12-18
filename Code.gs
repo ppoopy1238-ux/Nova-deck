@@ -42,7 +42,7 @@ function apiRequest(method, path, payload, token) {
 /** Reads playable game folders from slyr-games and adds their names and artwork. */
 function getGameCatalog() {
   const cache = CacheService.getScriptCache();
-  const cached = cache.get('novadeck_game_catalog_v2');
+  const cached = cache.get('novadeck_game_catalog_v3');
   if (cached) return JSON.parse(cached);
 
   const treeResponse = UrlFetchApp.fetch(GAME_REPO_TREE, {
@@ -88,18 +88,39 @@ function getGameCatalog() {
       path: 'ports/' + slug + '/' + folders[slug].entryFile,
       image: info.image,
       category: info.category || 'Game',
+      tags: info.tags || [],
       playable: true
     };
-  }).sort(function(a, b) { return a.name.localeCompare(b.name); });
+  });
 
-  cache.put('novadeck_game_catalog_v2', JSON.stringify(games), 21600);
+  // Include the standalone BeamNG and Kerbal HTML entries when their exact files
+  // exist in the source repository, even though they do not use the standard SW layout.
+  const treePaths = {};
+  tree.forEach(function(item) { if (item.type === 'blob') treePaths[item.path] = true; });
+  ['beamng', 'kerbal'].forEach(function(id) {
+    const info = byId[id];
+    if (!info || !info.path || !treePaths[info.path] ||
+        games.some(function(game) { return game.id === id; })) return;
+    games.push({
+      id: info.id,
+      name: info.name,
+      path: info.path,
+      image: info.image,
+      category: info.category || 'Game',
+      tags: info.tags || [],
+      playable: true
+    });
+  });
+
+  games.sort(function(a, b) { return a.name.localeCompare(b.name); });
+  cache.put('novadeck_game_catalog_v3', JSON.stringify(games), 21600);
   return games;
 }
 
 /** Builds a short-lived launch URL; the Worker exchanges its token for a scoped cookie. */
 function getGameLaunchUrl(gamePath, token) {
   gamePath = String(gamePath || '');
-  if (!/^ports\/[a-zA-Z0-9._-]+\/[a-zA-Z0-9._/-]+\.html?$/.test(gamePath) ||
+  if (!/^ports\/(?:[a-zA-Z0-9._-]+\/)*[a-zA-Z0-9._-]+\.html?$/.test(gamePath) ||
       gamePath.split('/').some(function(p) { return p === '..' || p === '.'; })) {
     throw new Error('Invalid game path.');
   }

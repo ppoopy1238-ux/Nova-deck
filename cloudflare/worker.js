@@ -2097,7 +2097,32 @@ export default {
       return json({ ok: true, status }, 200, cors);
 
     }
-// Login activity
+// Permanently delete a regular user account. Login and audit history is retained.
+    if (
+      url.pathname.startsWith('/admin/users/') &&
+      request.method === 'DELETE'
+    ) {
+      const id = decodeURIComponent(url.pathname.split('/')[3] || '');
+      if (!id || id === admin.id) {
+        return json({ error: 'Invalid account selection.' }, 400, cors);
+      }
+      const target = await env.DB.prepare(
+        "SELECT id, username, role FROM users WHERE id = ?"
+      ).bind(id).first();
+      if (!target) {
+        return json({ error: 'User not found.' }, 404, cors);
+      }
+      if (target.role !== 'user') {
+        return json({ error: 'Administrator accounts cannot be deleted here.' }, 403, cors);
+      }
+      await audit(env, admin.id, admin.username, 'user.deleted', target.username);
+      await env.DB.prepare(
+        "DELETE FROM users WHERE id = ? AND role = 'user'"
+      ).bind(id).run();
+      return json({ ok: true, deleted: target.username }, 200, cors);
+    }
+
+    // Login activity
     if (url.pathname === '/admin/logs' && request.method === 'GET') {
       const result = await env.DB.prepare(`
         SELECT

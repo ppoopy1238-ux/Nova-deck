@@ -3,7 +3,9 @@ const GAME_REPO_TREE = 'https://api.github.com/repos/ppoopy1238-ux/slyr-games/gi
 const GAME_METADATA_URL = 'https://raw.githubusercontent.com/ppoopy1238-ux/Nova-deck/main/game-catalog.json';
 
 function doGet() {
-  return HtmlService.createHtmlOutputFromFile('Index')
+  const template = HtmlService.createTemplateFromFile('Index');
+  template.APP_URL = ScriptApp.getService().getUrl();
+  return template.evaluate()
     .setTitle('NOVADECK — Play, simply.')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1')
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);

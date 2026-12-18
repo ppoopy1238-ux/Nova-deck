@@ -141,33 +141,6 @@ function getGameCatalog() {
   return games;
 }
 
-/**
- * Fetches Bing Video search HTML through the authenticated NOVADECK Worker.
- * The Worker rewrites links/resources so results stay inside the protected proxy.
- */
-function searchBingVideos(query, token) {
-  query = String(query || '').trim();
-  token = String(token || '');
-  if (!query) return { ok: false, error: 'Enter a video search term.' };
-  if (query.length > 300) return { ok: false, error: 'Search query is too long.' };
-  if (!token) return { ok: false, error: 'Please sign in to NOVADECK again.' };
-
-  const url = NOVADECK_WORKER + '/search?q=' + encodeURIComponent(query) +
-    '&engine=bing&type=videos&token=' + encodeURIComponent(token);
-  const response = UrlFetchApp.fetch(url, {
-    method: 'get',
-    headers: { Accept: 'text/html' },
-    followRedirects: true,
-    muteHttpExceptions: true
-  });
-  const status = response.getResponseCode();
-  const body = response.getContentText();
-  if (status < 200 || status >= 300) {
-    return { ok: false, error: 'Bing video search returned HTTP ' + status + '. ' + body.slice(0, 240) };
-  }
-  return { ok: true, html: body };
-}
-
 /** Builds a short-lived launch URL; the Worker exchanges its token for a scoped cookie. */
 function getGameLaunchUrl(gamePath, token) {
   gamePath = String(gamePath || '');

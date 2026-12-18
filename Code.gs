@@ -69,7 +69,7 @@ function getGameCatalog() {
     if (parts.length < 3) return;
     const slug = parts[1];
     if (!folders[slug]) folders[slug] = { entry: false, serviceWorker: false };
-    if (parts.length === 3 && /^(index|main)\\.html?$/i.test(parts[2])) {
+    if (parts.length === 3 && /^(index|main)\.html?$/i.test(parts[2])) {
       folders[slug].entry = true;
       folders[slug].entryFile = parts[2];
     }

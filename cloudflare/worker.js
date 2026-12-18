@@ -2300,16 +2300,11 @@ export default {
         const user = await currentUser(request, url, env);
         if (!user) return json({ error: 'Please sign in to NovaDeck before launching games.' }, 401, cors);
 
-        // Exchange the one-time URL token for a scoped, HttpOnly cookie, then remove it from the address bar.
+        // Keep the short-lived session token only long enough to authorize the
+        // service-worker registration. Third-party cookies are often blocked
+        // when NOVADECK is hosted inside Google Apps Script, so game startup
+        // must not depend on a cookie being sent by the iframe.
         const suppliedToken = url.searchParams.get('token') || '';
-        if (suppliedToken) {
-          const cleanUrl = new URL(request.url);
-          cleanUrl.searchParams.delete('token');
-          const headers = new Headers(cors);
-          headers.set('Location', cleanUrl.pathname + cleanUrl.search);
-          headers.append('Set-Cookie', 'novadeck_game_session=' + encodeURIComponent(suppliedToken) + '; Path=/games/; Secure; HttpOnly; SameSite=Lax; Max-Age=604800');
-          return new Response(null, { status: 302, headers });
-        }
 
         const normalizedPath = gamePath.endsWith('/') ? gamePath + 'index.html' : gamePath;
         const gameFolder = normalizedPath.slice(0, normalizedPath.lastIndexOf('/'));
@@ -2329,7 +2324,11 @@ export default {
         }
 
         const upstreamPath = normalizedPath.split('/').map(encodeURIComponent).join('/');
-        const upstreamUrl = 'https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/' + upstreamPath + url.search;
+        // Never forward NOVADECK's session token to GitHub.
+        const upstreamQuery = new URLSearchParams(url.searchParams);
+        upstreamQuery.delete('token');
+        const upstreamSuffix = upstreamQuery.toString() ? '?' + upstreamQuery.toString() : '';
+        const upstreamUrl = 'https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/' + upstreamPath + upstreamSuffix;
         const upstreamHeaders = new Headers();
         const range = request.headers.get('Range');
         if (range) upstreamHeaders.set('Range', range);
@@ -2374,6 +2373,24 @@ export default {
         if (normalizedPath.endsWith('/sw.js') || normalizedPath === 'sw.js') {
           headers.set('Service-Worker-Allowed', '/games/' + gameFolder + '/');
         }
+        // The tiny entry HTML registers sw.js. Pass the session token on that
+        // same-origin request, then clean it out of the visible game URL. The
+        // active service worker loads the game's actual files from CFG.base.
+        if (suppliedToken && (extension === 'html' || extension === 'htm') && upstream.ok) {
+          let html = await upstream.text();
+          const registrationPattern = /navigator\\.serviceWorker\\.register\\(\\s*(['"])sw\\.js\\1\\s*,\\s*(\\{\\s*scope:\\s*(['"])\\.\\/\\3\\s*\\})\\s*\\)/;
+          html = html.replace(registrationPattern, (match, quote, options) =>
+            'navigator.serviceWorker.register(' +
+            JSON.stringify('sw.js?token=' + encodeURIComponent(suppliedToken)) +
+            ', ' + options + ').then(reg => { history.replaceState(null, "", location.pathname + location.hash); return reg; })'
+          );
+          return new Response(request.method === 'HEAD' ? null : html, {
+            status: upstream.status,
+            statusText: upstream.statusText,
+            headers
+          });
+        }
+
         headers.set('X-Content-Type-Options', 'nosniff');
         headers.set('Cross-Origin-Resource-Policy', 'same-origin');
         if (gameConfig.isolate) {

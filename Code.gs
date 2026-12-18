@@ -149,6 +149,7 @@ function getGameLaunchUrl(gamePath, token) {
     throw new Error('Invalid game path.');
   }
   if (!token) throw new Error('Please sign in first.');
-  return NOVADECK_WORKER + '/games/' + gamePath.split('/').map(encodeURIComponent).join('/') +
-    '?token=' + encodeURIComponent(token);
+  // The embedded DOM loader only needs the Worker origin. Game HTML and assets
+  // are fetched and mounted by Index.html; do not launch a separate Worker game page.
+  return NOVADECK_WORKER + '/health';
 }

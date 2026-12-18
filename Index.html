@@ -233,6 +233,7 @@ function waitForScript(script){
   });
 }
 async function mountGameHtml(html,baseUrl,generation){
+  gameDebugLog('info','Mounting game HTML into NOVADECK');
   const parsed=new DOMParser().parseFromString(html,'text/html');
   parsed.querySelectorAll('base').forEach(x=>x.remove());
   const base=document.createElement('base');base.href=baseUrl;document.head.insertBefore(base,document.head.firstChild);gameBaseElement=base;
@@ -257,8 +258,14 @@ async function mountGameHtml(html,baseUrl,generation){
   });
   // Load head scripts first, then body scripts, preserving their source order.
   const headScripts=Array.from(parsed.head.querySelectorAll('script'));
-  for(const original of [...headScripts,...scriptQueue]){
+  const allScripts=[...headScripts,...scriptQueue];
+  gameDebugLog('info','Preparing game scripts',allScripts.length+' script(s) found');
+  let scriptNumber=0;
+  for(const original of allScripts){
     if(generation!==gameLoadGeneration)return;
+    scriptNumber++;
+    const label=original.getAttribute('src')||'inline script '+scriptNumber;
+    gameDebugLog('info','Loading game script '+scriptNumber+'/'+allScripts.length,label);
     const script=makeGameScript(original,baseUrl);
     if(script)await waitForScript(script);
   }
@@ -267,6 +274,7 @@ async function mountGameHtml(html,baseUrl,generation){
   document.dispatchEvent(new Event('DOMContentLoaded',{bubbles:true}));
   window.dispatchEvent(new Event('load'));
   window.dispatchEvent(new Event('resize'));
+  gameDebugLog('info','Game scripts mounted; startup events dispatched');
   gameMessage('');
 }
 async function launchGame(id){
@@ -278,6 +286,8 @@ async function launchGame(id){
   gameDebugEntries=[];
   $('gameDebugToggle').classList.toggle('hidden',!isAdmin());
   $('gameConsole').classList.add('hidden');
+  $('gameDebugToggle').textContent='Show console';
+  $('gameDebugToggle').setAttribute('aria-expanded','false');
   $('player').classList.remove('hidden');
   gameDebugLog('info','Launch requested',g.name+' · '+g.path);
   $('gameContent').replaceChildren();

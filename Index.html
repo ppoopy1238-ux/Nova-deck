@@ -120,7 +120,7 @@ $('closeGame').onclick=closeGame;
 $('reloadGame').onclick=()=>{if(currentGame)launchGame(currentGame.id);};
 function gameSafePath(path){return String(path||'').split('/').every(p=>p&&p!=='.'&&p!=='..')&&String(path||'').startsWith('ports/');}
 function parseGameWorkerConfig(text){
-  const match=String(text||'').match(/const\\s+CFG\\s*=\\s*(\\{[\\s\\S]*?\\});/);
+  const match=String(text||'').match(/const\s+CFG\s*=\s*(\{[\s\S]*?\});/);
   if(!match)throw new Error('The game service-worker configuration (CFG) could not be found.');
   try{return JSON.parse(match[1]);}catch(e){throw new Error('The game service-worker configuration is not valid JSON.');}
 }
@@ -143,7 +143,7 @@ async function fetchGameDocument(game,url,workerUrl,generation){
     const actualResponse=await fetch(actualUrl,{mode:'cors',credentials:'omit',cache:'no-store'});
     if(!actualResponse.ok)throw new Error('The game HTML could not be fetched (HTTP '+actualResponse.status+').');
     html=await actualResponse.text();
-    if(!/<html[\\s>]|<!doctype\\s+html/i.test(html))throw new Error('The repository returned a file that is not an HTML game page.');
+    if(!/<html[\s>]|<!doctype\s+html/i.test(html))throw new Error('The repository returned a file that is not an HTML game page.');
     assetBase=new URL('.',actualUrl).href;
   }else{
     // Non-bootstrap game: use the repository's raw entry file and folder as its base.
@@ -158,7 +158,7 @@ async function fetchGameDocument(game,url,workerUrl,generation){
 }
 function isServiceWorkerScript(script){
   const src=script.getAttribute('src')||'';
-  return /(?:^|\\/)sw\\.js(?:[?#]|$)/i.test(src)||/navigator\\s*\\.serviceWorker\\s*\\.register/i.test(script.textContent||'');
+  return /(?:^|\/)sw\.js(?:[?#]|$)/i.test(src)||/navigator\s*\.serviceWorker\s*\.register/i.test(script.textContent||'');
 }
 function addGameHeadNode(node){
   document.head.appendChild(node);
@@ -218,7 +218,10 @@ async function mountGameHtml(html,baseUrl,generation){
     const script=makeGameScript(original,baseUrl);
     if(script)await waitForScript(script);
   }
-  // Some pages only become visible after load/resize events.
+  // The host document has already loaded before this game was mounted.
+  // Replay the common startup events so games that register late still initialize.
+  document.dispatchEvent(new Event('DOMContentLoaded',{bubbles:true}));
+  window.dispatchEvent(new Event('load'));
   window.dispatchEvent(new Event('resize'));
   gameMessage('');
 }

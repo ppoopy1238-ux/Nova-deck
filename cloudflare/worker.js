@@ -2281,6 +2281,74 @@ export default {
 
 
     try {
+      // GAME ASSET PROXY: fetch game files through NOVADECK so the browser does not
+      // need CORS permission from the game's external host (for example GitHub Pages).
+      if (url.pathname.startsWith('/game-proxy/')) {
+        let parts;
+        try { parts = url.pathname.slice('/game-proxy/'.length).split('/').map(decodeURIComponent); }
+        catch (_) { return new Response('Invalid game asset path.', { status: 400, headers: cors }); }
+        const suppliedToken = parts.shift() || '';
+        const gameId = parts.shift() || '';
+        const relativePath = parts.join('/') || 'index.html';
+        if (!/^[a-z0-9_-]{1,80}$/i.test(gameId) || !relativePath ||
+            relativePath.split('/').some(part => !part || part === '.' || part === '..' || part.includes('\\\\') || part.includes('\\0')) ||
+            relativePath.length > 1000) {
+          return new Response('Game asset path is not allowed.', { status: 400, headers: cors });
+        }
+        const authUrl = new URL(request.url);
+        authUrl.searchParams.set('token', suppliedToken);
+        const user = await currentUser(request, authUrl, env);
+        if (!user) return new Response('Please sign in to NOVADECK before loading game files.', { status: 401, headers: cors });
+        const swUrl = 'https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/ports/' + encodeURIComponent(gameId) + '/sw.js';
+        const swResponse = await fetch(swUrl, { cf: { cacheTtl: 300, cacheEverything: true } });
+        if (!swResponse.ok) return new Response('The game source configuration was not found.', { status: 404, headers: cors });
+        const swText = await swResponse.text();
+        const cfgMatch = swText.match(/const\\s+CFG\\s*=\\s*(\\{[\\s\\S]*?\\});/);
+        if (!cfgMatch) return new Response('The game source configuration could not be read.', { status: 502, headers: cors });
+        let gameConfig;
+        try { gameConfig = JSON.parse(cfgMatch[1]); }
+        catch (_) { return new Response('The game source configuration is invalid.', { status: 502, headers: cors }); }
+        let base;
+        try {
+          base = new URL(gameConfig.base);
+          if (base.protocol !== 'https:') throw new Error('HTTPS required');
+          if (!base.pathname.endsWith('/')) base.pathname += '/';
+        } catch (_) { return new Response('The game source URL is invalid.', { status: 502, headers: cors }); }
+        const upstreamUrl = new URL(relativePath.split('/').map(encodeURIComponent).join('/'), base);
+        const upstreamHeaders = new Headers();
+        const range = request.headers.get('Range');
+        if (range) upstreamHeaders.set('Range', range);
+        const upstream = await fetch(upstreamUrl.toString(), {
+          method: request.method === 'HEAD' ? 'HEAD' : 'GET',
+          headers: upstreamHeaders,
+          redirect: 'follow'
+        });
+        const extension = relativePath.split('.').pop().toLowerCase();
+        const mime = {
+          html:'text/html; charset=utf-8', htm:'text/html; charset=utf-8',
+          js:'application/javascript; charset=utf-8', mjs:'application/javascript; charset=utf-8',
+          css:'text/css; charset=utf-8', json:'application/json; charset=utf-8',
+          wasm:'application/wasm', png:'image/png', jpg:'image/jpeg', jpeg:'image/jpeg',
+          gif:'image/gif', webp:'image/webp', svg:'image/svg+xml', ico:'image/x-icon',
+          mp3:'audio/mpeg', ogg:'audio/ogg', wav:'audio/wav', mp4:'video/mp4',
+          webm:'video/webm', woff:'font/woff', woff2:'font/woff2', ttf:'font/ttf',
+          otf:'font/otf', txt:'text/plain; charset=utf-8', xml:'application/xml; charset=utf-8',
+          map:'application/json'
+        };
+        const headers = new Headers();
+        headers.set('Content-Type', mime[extension] || upstream.headers.get('content-type') || 'application/octet-stream');
+        headers.set('Cache-Control', 'public, max-age=60');
+        headers.set('X-Content-Type-Options', 'nosniff');
+        headers.set('Cross-Origin-Resource-Policy', 'same-origin');
+        for (const name of ['content-length','content-range','accept-ranges','etag','last-modified']) {
+          const value = upstream.headers.get(name);
+          if (value) headers.set(name, value);
+        }
+        return new Response(request.method === 'HEAD' ? null : upstream.body, {
+          status: upstream.status, statusText: upstream.statusText, headers
+        });
+      }
+
       // GAME HOST: serve only this repository's ports from the NovaDeck Worker origin.
       // This gives each game's service worker a same-origin page/script scope; no GitHub iframe is used.
       if (url.pathname.startsWith('/games/')) {

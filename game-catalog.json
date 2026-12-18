@@ -5,7 +5,7 @@
     "path": "ports/twentyminutes/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/twentyminutes.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "sixtyseconds",
@@ -13,7 +13,7 @@
     "path": "ports/sixtyseconds/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/sixtyseconds.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "assets258",
@@ -21,7 +21,7 @@
     "path": "ports/assets258/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/assets258.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "adofai",
@@ -29,7 +29,7 @@
     "path": "ports/adofai/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/adofai.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "adifficultgameaboutclimbing",
@@ -39,7 +39,7 @@
     "tags": [
       "Platformer"
     ],
-    "category": "Platformer"
+    "category": "Arcade"
   },
   {
     "id": "gameaboutdigging",
@@ -47,7 +47,7 @@
     "path": "ports/gameaboutdigging/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/gameaboutdigging.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "agameaboutfeedingablackhole",
@@ -57,7 +57,7 @@
     "tags": [
       "Simulation"
     ],
-    "category": "Simulation"
+    "category": "Arcade"
   },
   {
     "id": "agesofconflict",
@@ -65,7 +65,7 @@
     "path": "ports/agesofconflict/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/agesofconflict.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "agesofconflict2",
@@ -73,7 +73,7 @@
     "path": "ports/agesofconflict2/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/agesofconflict2.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "aground",
@@ -94,7 +94,7 @@
     "tags": [
       "Horror"
     ],
-    "category": "Horror"
+    "category": "Adventure"
   },
   {
     "id": "amandatheadventurer",
@@ -102,7 +102,7 @@
     "path": "ports/amandatheadventurer/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/amandatheadventurer.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "amongusold",
@@ -113,7 +113,7 @@
       "Multiplayer",
       "Classic"
     ],
-    "category": "Multiplayer"
+    "category": "Arcade"
   },
   {
     "id": "andysapplefarm",
@@ -121,7 +121,7 @@
     "path": "ports/andysapplefarm/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/andysapplefarm.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "angrybirds",
@@ -129,7 +129,7 @@
     "path": "ports/angrybirds/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/angrybirds.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "epicweb",
@@ -137,7 +137,7 @@
     "path": "ports/epicweb/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/epicweb.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "angrybirdsrio",
@@ -145,7 +145,7 @@
     "path": "ports/angrybirdsrio/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/angrybirdsrio.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "angrybirdsseasons",
@@ -153,7 +153,7 @@
     "path": "ports/angrybirdsseasons/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/angrybirdsseasons.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "angrybirdsspace",
@@ -161,7 +161,7 @@
     "path": "ports/angrybirdsspace/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/angrybirdsspace.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "angrybirdsstarwars",
@@ -169,7 +169,7 @@
     "path": "ports/angrybirdsstarwars/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/angrybirdsstarwars.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "absw2",
@@ -187,7 +187,7 @@
     "path": "ports/apotheon/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/apotheon.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "arco",
@@ -195,7 +195,7 @@
     "path": "ports/arco/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/arco.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "badpiggies",
@@ -203,7 +203,7 @@
     "path": "ports/badpiggies/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/badpiggies.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "balatro",
@@ -213,7 +213,7 @@
     "tags": [
       "Strategy"
     ],
-    "category": "Strategy"
+    "category": "Arcade"
   },
   {
     "id": "baldisbasics",
@@ -223,7 +223,7 @@
     "tags": [
       "Horror"
     ],
-    "category": "Horror"
+    "category": "Adventure"
   },
   {
     "id": "battobed",
@@ -231,7 +231,7 @@
     "path": "ports/battobed/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/battobed.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "battotheheavens",
@@ -239,7 +239,7 @@
     "path": "ports/battotheheavens/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/battotheheavens.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "beamng",
@@ -250,7 +250,7 @@
       "Simulation",
       "Driving"
     ],
-    "category": "Simulation"
+    "category": "Arcade"
   },
   {
     "id": "bendyandtheinkmachine",
@@ -260,7 +260,7 @@
     "tags": [
       "Horror"
     ],
-    "category": "Horror"
+    "category": "Adventure"
   },
   {
     "id": "bergentruck",
@@ -268,7 +268,7 @@
     "path": "ports/bergentruck/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/bergentruck.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "bigweiner",
@@ -276,7 +276,7 @@
     "path": "ports/bigweiner/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/bigweiner.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "bitlife",
@@ -284,7 +284,7 @@
     "path": "ports/bitlife/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/bitlife.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "blackholefishing",
@@ -292,7 +292,7 @@
     "path": "ports/blackholefishing/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/blackholefishing.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "blasphemous",
@@ -300,7 +300,7 @@
     "path": "ports/blasphemous/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/blasphemous.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "btd6",
@@ -310,7 +310,7 @@
     "tags": [
       "Strategy"
     ],
-    "category": "Strategy"
+    "category": "Arcade"
   },
   {
     "id": "boilnoodlesatnight",
@@ -320,7 +320,7 @@
     "tags": [
       "Horror"
     ],
-    "category": "Horror"
+    "category": "Adventure"
   },
   {
     "id": "bowerwhelm",
@@ -328,7 +328,7 @@
     "path": "ports/bowerwhelm/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/bowerwhelm.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "brainrotonline",
@@ -346,7 +346,7 @@
     "path": "ports/brazilian3/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/brazilian3.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "brotato",
@@ -364,7 +364,7 @@
     "path": "ports/brotatopawsclaws/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/brotatopawsclaws.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "busderby",
@@ -372,7 +372,7 @@
     "path": "ports/busderby/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/busderby.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "cats",
@@ -380,7 +380,7 @@
     "path": "ports/cats/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/cats.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "cod4",
@@ -391,7 +391,7 @@
       "Shooter",
       "Action"
     ],
-    "category": "Shooter"
+    "category": "Action"
   },
   {
     "id": "chuchel",
@@ -399,7 +399,7 @@
     "path": "ports/chuchel/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/chuchel.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "clickthebutton",
@@ -407,7 +407,7 @@
     "path": "ports/clickthebutton/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/clickthebutton.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "clustertruck",
@@ -417,7 +417,7 @@
     "tags": [
       "Platformer"
     ],
-    "category": "Platformer"
+    "category": "Arcade"
   },
   {
     "id": "crashoutcrew",
@@ -428,7 +428,7 @@
       "Multiplayer",
       "Action"
     ],
-    "category": "Multiplayer"
+    "category": "Action"
   },
   {
     "id": "darkwood",
@@ -436,7 +436,7 @@
     "path": "ports/darkwood/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/darkwood.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "deadcells",
@@ -444,7 +444,7 @@
     "path": "ports/deadcells/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/deadcells.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "dealerslife",
@@ -452,7 +452,7 @@
     "path": "ports/dealerslife/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/dealerslife.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "dealerslife2",
@@ -460,7 +460,7 @@
     "path": "ports/dealerslife2/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/dealerslife2.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "deltarune",
@@ -470,7 +470,7 @@
     "tags": [
       "RPG"
     ],
-    "category": "RPG"
+    "category": "Adventure"
   },
   {
     "id": "deltaruneyellow",
@@ -478,7 +478,7 @@
     "path": "ports/deltaruneyellow/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/deltaruneyellow.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "diablo",
@@ -489,7 +489,7 @@
       "RPG",
       "Classic"
     ],
-    "category": "RPG"
+    "category": "Adventure"
   },
   {
     "id": "ddlcplus",
@@ -497,7 +497,7 @@
     "path": "ports/ddlcplus/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/ddlcplus.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "dominogame",
@@ -505,7 +505,7 @@
     "path": "ports/dominogame/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/dominogame.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "dudestop",
@@ -513,7 +513,7 @@
     "path": "ports/dudestop/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/dudestop.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "dumbwaystodie",
@@ -521,7 +521,7 @@
     "path": "ports/dumbwaystodie/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/dumbwaystodie.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "eattherich",
@@ -529,7 +529,7 @@
     "path": "ports/eattherich/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/eattherich.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "eggfriedrice",
@@ -537,7 +537,7 @@
     "path": "ports/eggfriedrice/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/eggfriedrice.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "fallout2",
@@ -548,7 +548,7 @@
       "RPG",
       "Open World"
     ],
-    "category": "RPG"
+    "category": "Adventure"
   },
   {
     "id": "farsky",
@@ -556,7 +556,7 @@
     "path": "ports/farsky/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/farsky.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "ftfha",
@@ -564,7 +564,7 @@
     "path": "ports/ftfha/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/ftfha.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "feedandgrowfish",
@@ -572,7 +572,7 @@
     "path": "ports/feedandgrowfish/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/feedandgrowfish.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "fish",
@@ -591,7 +591,7 @@
     "path": "ports/fivehearts/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/fivehearts.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "fnaf1",
@@ -599,7 +599,7 @@
     "path": "ports/fnaf1/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/fnaf1.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "fnaf2",
@@ -607,7 +607,7 @@
     "path": "ports/fnaf2/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/fnaf2.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "fnaf3",
@@ -615,7 +615,7 @@
     "path": "ports/fnaf3/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/fnaf3.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "fnaf4",
@@ -623,7 +623,7 @@
     "path": "ports/fnaf4/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/fnaf4.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "fnafbloodgears",
@@ -631,7 +631,7 @@
     "path": "ports/fnafbloodgears/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/fnafbloodgears.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "fnafsl",
@@ -639,7 +639,7 @@
     "path": "ports/fnafsl/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/fnafsl.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "fnafps",
@@ -647,7 +647,7 @@
     "path": "ports/fnafps/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/fnafps.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "geometrydash",
@@ -655,7 +655,7 @@
     "path": "ports/geometrydash/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/geometrydash.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "gettingoverit",
@@ -663,7 +663,7 @@
     "path": "ports/gettingoverit/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/gettingoverit.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "gorillatag",
@@ -671,7 +671,7 @@
     "path": "ports/gorillatag/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/gorillatag.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "granny3",
@@ -681,7 +681,7 @@
     "tags": [
       "Horror"
     ],
-    "category": "Horror"
+    "category": "Adventure"
   },
   {
     "id": "gta3",
@@ -689,7 +689,7 @@
     "path": "ports/gta3/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/gta3.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "gunsgorecannoli",
@@ -697,7 +697,7 @@
     "path": "ports/gunsgorecannoli/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/gunsgorecannoli.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "halflife",
@@ -709,7 +709,7 @@
       "Shooter",
       "Classic"
     ],
-    "category": "Half-Life"
+    "category": "Action"
   },
   {
     "id": "halflife2",
@@ -720,7 +720,7 @@
       "Half-Life",
       "Shooter"
     ],
-    "category": "Half-Life"
+    "category": "Action"
   },
   {
     "id": "halflifeazuresheep",
@@ -731,7 +731,7 @@
       "Half-Life",
       "Shooter"
     ],
-    "category": "Half-Life"
+    "category": "Action"
   },
   {
     "id": "halflifeblueshift",
@@ -742,7 +742,7 @@
       "Half-Life",
       "Shooter"
     ],
-    "category": "Half-Life"
+    "category": "Action"
   },
   {
     "id": "halflifedeltaparticles",
@@ -753,7 +753,7 @@
       "Half-Life",
       "Shooter"
     ],
-    "category": "Half-Life"
+    "category": "Action"
   },
   {
     "id": "halflifeopposingforce",
@@ -764,7 +764,7 @@
       "Half-Life",
       "Shooter"
     ],
-    "category": "Half-Life"
+    "category": "Action"
   },
   {
     "id": "happyroom",
@@ -772,7 +772,7 @@
     "path": "ports/happyroom/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/happyroom.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "helloneighbor",
@@ -780,7 +780,7 @@
     "path": "ports/helloneighbor/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/helloneighbor.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "helloneighbormodded",
@@ -788,7 +788,7 @@
     "path": "ports/helloneighbormodded/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/helloneighbormodded.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "hollowknight",
@@ -799,7 +799,7 @@
       "Platformer",
       "Adventure"
     ],
-    "category": "Platformer"
+    "category": "Adventure"
   },
   {
     "id": "hollowknightsilksong",
@@ -810,7 +810,7 @@
       "Platformer",
       "Adventure"
     ],
-    "category": "Platformer"
+    "category": "Adventure"
   },
   {
     "id": "horizon",
@@ -821,7 +821,7 @@
       "Open World",
       "Simulation"
     ],
-    "category": "Open World"
+    "category": "Adventure"
   },
   {
     "id": "hotlinemiami",
@@ -839,7 +839,7 @@
     "path": "ports/humanfallflat/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/humanfallflat.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "irule",
@@ -847,7 +847,7 @@
     "path": "ports/irule/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/irule.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "inscryption",
@@ -858,7 +858,7 @@
       "Horror",
       "Strategy"
     ],
-    "category": "Horror"
+    "category": "Adventure"
   },
   {
     "id": "karlson",
@@ -876,7 +876,7 @@
     "path": "ports/ktane/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/ktane.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "kerbal",
@@ -887,7 +887,7 @@
       "Simulation",
       "Space"
     ],
-    "category": "Simulation"
+    "category": "Arcade"
   },
   {
     "id": "kindergarten",
@@ -925,7 +925,7 @@
     "path": "ports/laundrysimulator/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/laundrysimulator.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "letmeinside",
@@ -933,7 +933,7 @@
     "path": "ports/letmeinside/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/letmeinside.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "lethalape",
@@ -941,7 +941,7 @@
     "path": "ports/lethalape/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/lethalape.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "lobotomycorporation",
@@ -949,7 +949,7 @@
     "path": "ports/lobotomycorporation/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/lobotomycorporation.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "luigimansion",
@@ -971,7 +971,7 @@
       "Multiplayer",
       "Action"
     ],
-    "category": "Multiplayer"
+    "category": "Action"
   },
   {
     "id": "mouthwashing",
@@ -979,7 +979,7 @@
     "path": "ports/mouthwashing/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/mouthwashing.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "nodebuster",
@@ -997,7 +997,7 @@
     "path": "ports/octodad/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/octodad.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "oml",
@@ -1005,7 +1005,7 @@
     "path": "ports/oml/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/oml.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "onenightatkim",
@@ -1013,7 +1013,7 @@
     "path": "ports/onenightatkim/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/onenightatkim.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "organdonor",
@@ -1021,7 +1021,7 @@
     "path": "ports/organdonor/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/organdonor.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "paintdrying",
@@ -1029,7 +1029,7 @@
     "path": "ports/paintdrying/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/paintdrying.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "pttr",
@@ -1037,7 +1037,7 @@
     "path": "ports/pttr/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/pttr.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "papersplease",
@@ -1045,7 +1045,7 @@
     "path": "ports/papersplease/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/papersplease.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "peak",
@@ -1065,7 +1065,7 @@
     "tags": [
       "Simulation"
     ],
-    "category": "Simulation"
+    "category": "Arcade"
   },
   {
     "id": "plagueinc",
@@ -1073,7 +1073,7 @@
     "path": "ports/plagueinc/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/plagueinc.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "pvzportable",
@@ -1081,7 +1081,7 @@
     "path": "ports/pvzportable/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/pvzportable.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "pvzfusion",
@@ -1089,7 +1089,7 @@
     "path": "ports/pvzfusion/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/pvzfusion.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "portal",
@@ -1107,7 +1107,7 @@
     "path": "ports/psychopomp/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/psychopomp.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "repo",
@@ -1117,7 +1117,7 @@
     "tags": [
       "Horror"
     ],
-    "category": "Horror"
+    "category": "Adventure"
   },
   {
     "id": "rabbidsgohome",
@@ -1125,7 +1125,7 @@
     "path": "ports/rabbidsgohome/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/rabbidsgohome.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "raft",
@@ -1133,7 +1133,7 @@
     "path": "ports/raft/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/raft.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "ravenfield",
@@ -1143,7 +1143,7 @@
     "tags": [
       "Shooter"
     ],
-    "category": "Shooter"
+    "category": "Action"
   },
   {
     "id": "rerun",
@@ -1153,7 +1153,7 @@
     "tags": [
       "Platformer"
     ],
-    "category": "Platformer"
+    "category": "Arcade"
   },
   {
     "id": "rocketleague",
@@ -1161,7 +1161,7 @@
     "path": "ports/rocketleague/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/rocketleague.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "rounds",
@@ -1173,7 +1173,7 @@
       "Action",
       "Platformer"
     ],
-    "category": "Multiplayer"
+    "category": "Action"
   },
   {
     "id": "split",
@@ -1181,7 +1181,7 @@
     "path": "ports/split/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/split.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "sallyface",
@@ -1189,7 +1189,7 @@
     "path": "ports/sallyface/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/sallyface.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "schoolboyrunaway",
@@ -1199,7 +1199,7 @@
     "tags": [
       "Horror"
     ],
-    "category": "Horror"
+    "category": "Adventure"
   },
   {
     "id": "scpcontainmentbreach",
@@ -1209,7 +1209,7 @@
     "tags": [
       "Horror"
     ],
-    "category": "Horror"
+    "category": "Adventure"
   },
   {
     "id": "shiftatmidnight",
@@ -1219,7 +1219,7 @@
     "tags": [
       "Simulation"
     ],
-    "category": "Simulation"
+    "category": "Arcade"
   },
   {
     "id": "sideeffects",
@@ -1227,7 +1227,7 @@
     "path": "ports/sideeffects/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/sideeffects.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "slender",
@@ -1235,7 +1235,7 @@
     "path": "ports/slender/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/slender.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "slenderina",
@@ -1243,7 +1243,7 @@
     "path": "ports/slenderina/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/slenderina.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "slendytubbies",
@@ -1251,7 +1251,7 @@
     "path": "ports/slendytubbies/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/slendytubbies.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "slendytubbies2",
@@ -1259,7 +1259,7 @@
     "path": "ports/slendytubbies2/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/slendytubbies2.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "slime",
@@ -1269,7 +1269,7 @@
     "tags": [
       "Simulation"
     ],
-    "category": "Simulation"
+    "category": "Arcade"
   },
   {
     "id": "sonicadventure",
@@ -1277,7 +1277,7 @@
     "path": "ports/sonicadventure/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/sonicadventure.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "sonicadventuredx",
@@ -1285,7 +1285,7 @@
     "path": "ports/sonicadventuredx/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/sonicadventuredx.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "soniccd",
@@ -1293,7 +1293,7 @@
     "path": "ports/soniccd/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/soniccd.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "sonicmania",
@@ -1301,7 +1301,7 @@
     "path": "ports/sonicmania/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/sonicmania.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "srb2",
@@ -1309,7 +1309,7 @@
     "path": "ports/srb2/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/srb2.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "sonic1",
@@ -1317,7 +1317,7 @@
     "path": "ports/sonic1/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/sonic1.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "sonic2",
@@ -1325,7 +1325,7 @@
     "path": "ports/sonic2/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/sonic2.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "sonictripletrouble",
@@ -1333,7 +1333,7 @@
     "path": "ports/sonictripletrouble/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/sonictripletrouble.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "spaceflightsimulator",
@@ -1341,7 +1341,7 @@
     "path": "ports/spaceflightsimulator/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/spaceflightsimulator.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "spongeglocksquarepants",
@@ -1351,7 +1351,7 @@
     "tags": [
       "Shooter"
     ],
-    "category": "Shooter"
+    "category": "Action"
   },
   {
     "id": "stardewvalley",
@@ -1361,7 +1361,7 @@
     "tags": [
       "Simulation"
     ],
-    "category": "Simulation"
+    "category": "Arcade"
   },
   {
     "id": "stickwithit",
@@ -1369,7 +1369,7 @@
     "path": "ports/stickwithit/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/stickwithit.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "suicideguy",
@@ -1380,7 +1380,7 @@
       "Adventure",
       "Puzzle"
     ],
-    "category": "Adventure"
+    "category": "Puzzle"
   },
   {
     "id": "bloodhockey",
@@ -1391,7 +1391,7 @@
       "Sports",
       "Action"
     ],
-    "category": "Sports"
+    "category": "Action"
   },
   {
     "id": "sm64fps",
@@ -1399,7 +1399,7 @@
     "path": "ports/sm64fps/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/sm64fps.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "smbremastered",
@@ -1407,7 +1407,7 @@
     "path": "ports/smbremastered/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/smbremastered.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "smg",
@@ -1415,7 +1415,7 @@
     "path": "ports/smg/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/smg.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "sunshine",
@@ -1426,7 +1426,7 @@
       "Platformer",
       "Adventure"
     ],
-    "category": "Platformer"
+    "category": "Adventure"
   },
   {
     "id": "melee",
@@ -1445,7 +1445,7 @@
     "path": "ports/superflight/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/superflight.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "superliminal",
@@ -1453,7 +1453,7 @@
     "path": "ports/superliminal/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/superliminal.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "suzysays",
@@ -1461,7 +1461,7 @@
     "path": "ports/suzysays/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/suzysays.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "tcgcardshop",
@@ -1469,7 +1469,7 @@
     "path": "ports/tcgcardshop/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/tcgcardshop.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "thatsnotmyneighbor",
@@ -1479,7 +1479,7 @@
     "tags": [
       "Horror"
     ],
-    "category": "Horror"
+    "category": "Adventure"
   },
   {
     "id": "tbiy",
@@ -1487,7 +1487,7 @@
     "path": "ports/tbiy/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/tbiy.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "battlecats",
@@ -1495,7 +1495,7 @@
     "path": "ports/battlecats/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/battlecats.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "theclosingshift",
@@ -1503,7 +1503,7 @@
     "path": "ports/theclosingshift/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/theclosingshift.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "skyrim",
@@ -1511,7 +1511,7 @@
     "path": "ports/skyrim/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/skyrim.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "thelastmonday",
@@ -1519,7 +1519,7 @@
     "path": "ports/thelastmonday/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/thelastmonday.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "dusklight",
@@ -1527,7 +1527,7 @@
     "path": "ports/dusklight/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/dusklight.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "spongebobps2",
@@ -1546,7 +1546,7 @@
     "path": "ports/tingwd/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/tingwd.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "butcheraround",
@@ -1554,7 +1554,7 @@
     "path": "ports/butcheraround/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/butcheraround.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "toasterball",
@@ -1562,7 +1562,7 @@
     "path": "ports/toasterball/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/toasterball.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "toilet",
@@ -1570,7 +1570,7 @@
     "path": "ports/toilet/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/toilet.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "toontown",
@@ -1578,7 +1578,7 @@
     "path": "ports/toontown/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/toontown.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "tabs",
@@ -1588,7 +1588,7 @@
     "tags": [
       "Strategy"
     ],
-    "category": "Strategy"
+    "category": "Arcade"
   },
   {
     "id": "township",
@@ -1596,7 +1596,7 @@
     "path": "ports/township/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/township.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "trizon",
@@ -1604,7 +1604,7 @@
     "path": "ports/trizon/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/trizon.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "turbodismount",
@@ -1615,7 +1615,7 @@
       "Simulation",
       "Action"
     ],
-    "category": "Simulation"
+    "category": "Action"
   },
   {
     "id": "fnafucn",
@@ -1623,7 +1623,7 @@
     "path": "ports/fnafucn/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/fnafucn.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "ultrakill",
@@ -1633,7 +1633,7 @@
     "tags": [
       "Shooter"
     ],
-    "category": "Shooter"
+    "category": "Action"
   },
   {
     "id": "ultrapool",
@@ -1641,7 +1641,7 @@
     "path": "ports/ultrapool/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/ultrapool.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "undertale",
@@ -1651,7 +1651,7 @@
     "tags": [
       "RPG"
     ],
-    "category": "RPG"
+    "category": "Adventure"
   },
   {
     "id": "undertaleicebound",
@@ -1659,7 +1659,7 @@
     "path": "ports/undertaleicebound/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/undertaleicebound.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "unpacking",
@@ -1667,7 +1667,7 @@
     "path": "ports/unpacking/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/unpacking.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "untitledgoosegame",
@@ -1697,7 +1697,7 @@
     "tags": [
       "Simulation"
     ],
-    "category": "Simulation"
+    "category": "Arcade"
   },
   {
     "id": "whiletruelearn",
@@ -1705,7 +1705,7 @@
     "path": "ports/whiletruelearn/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/whiletruelearn.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "whosyourdaddy",
@@ -1723,7 +1723,7 @@
     "path": "ports/yourpaintingsir/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/yourpaintingsir.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "youtuberslife",
@@ -1731,7 +1731,7 @@
     "path": "ports/youtuberslife/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/youtuberslife.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "yumenikki",
@@ -1739,7 +1739,7 @@
     "path": "ports/yumenikki/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/yumenikki.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   },
   {
     "id": "zato",
@@ -1747,6 +1747,6 @@
     "path": "ports/zato/index.html",
     "image": "https://raw.githubusercontent.com/ppoopy1238-ux/slyr-games/main/thumbs/zato.jpg",
     "tags": [],
-    "category": "Game"
+    "category": "Arcade"
   }
 ]

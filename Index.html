@@ -125,28 +125,29 @@ function parseGameWorkerConfig(text){
   try{return JSON.parse(match[1]);}catch(e){throw new Error('The game service-worker configuration is not valid JSON.');}
 }
 async function fetchGameDocument(game,url,workerUrl,generation){
-  gameMessage('Connecting to the NOVADECK game service…');
-  const entryResponse=await fetch(workerUrl,{method:'GET',credentials:'omit',cache:'no-store'});
-  if(!entryResponse.ok)throw new Error('The game source could not be opened (HTTP '+entryResponse.status+').');
-  let html=await entryResponse.text();
-  let assetBase=new URL('.',url).href;
+  gameMessage('Reading the game source configuration…');
   const folder=game.path.slice(0,game.path.lastIndexOf('/')+1);
   const swUrl=GAME_RAW_ROOT+folder+'sw.js';
-  gameMessage('Reading the game files…');
   const swResponse=await fetch(swUrl,{mode:'cors',credentials:'omit',cache:'no-store'});
+  let html='';
+  let assetBase='';
   if(swResponse.ok){
     const config=parseGameWorkerConfig(await swResponse.text());
-    if(config.isolate)throw new Error('This title requires cross-origin isolation headers. It cannot run inside the NOVADECK page without an iframe or a separate top-level game origin.');
+    if(config.isolate)throw new Error('This title requires cross-origin isolation headers. It cannot run directly inside NOVADECK without a separate top-level game origin.');
     if(!config.base)throw new Error('The game configuration is missing its asset source.');
-    const actualUrl=new URL(config.start||'index.html',config.base).href;
-    gameMessage('Loading the game HTML from its repository source…');
-    const actualResponse=await fetch(actualUrl,{mode:'cors',credentials:'omit',cache:'no-store'});
-    if(!actualResponse.ok)throw new Error('The game HTML could not be fetched (HTTP '+actualResponse.status+').');
+    // Fetch the actual game through NOVADECK's Worker to avoid CORS failures
+    // from external game hosts such as GitHub Pages.
+    const workerOrigin=new URL(workerUrl).origin;
+    const proxyBase=workerOrigin+'/game-proxy/'+encodeURIComponent(token)+'/'+encodeURIComponent(game.id)+'/';
+    const actualUrl=new URL(config.start||'index.html',proxyBase).href;
+    gameMessage('Loading game files through NOVADECK…');
+    const actualResponse=await fetch(actualUrl,{method:'GET',credentials:'omit',cache:'no-store'});
+    if(!actualResponse.ok)throw new Error('The game HTML could not be loaded through NOVADECK (HTTP '+actualResponse.status+').');
     html=await actualResponse.text();
-    if(!/<html[\s>]|<!doctype\s+html/i.test(html))throw new Error('The repository returned a file that is not an HTML game page.');
-    assetBase=new URL('.',actualUrl).href;
+    if(!/<html[\\s>]|<!doctype\\s+html/i.test(html))throw new Error('The game source did not return an HTML game page.');
+    assetBase=proxyBase;
   }else{
-    // Non-bootstrap game: use the repository's raw entry file and folder as its base.
+    gameMessage('Loading the repository game files…');
     const rawEntry=GAME_RAW_ROOT+game.path.split('/').map(encodeURIComponent).join('/');
     const rawResponse=await fetch(rawEntry,{mode:'cors',credentials:'omit',cache:'no-store'});
     if(!rawResponse.ok)throw new Error('Could not fetch the raw game HTML (HTTP '+rawResponse.status+').');

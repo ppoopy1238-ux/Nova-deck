@@ -182,7 +182,7 @@ async function fetchGameDocument(game,url,workerUrl,generation){
     gameDebugLog(actualResponse.ok?'info':'error','Game entry response','HTTP '+actualResponse.status+' '+actualResponse.statusText+' · '+(actualResponse.headers.get('content-type')||'unknown content type'));
     if(!actualResponse.ok){const errorBody=(await actualResponse.text()).slice(0,700);gameDebugLog('error','Worker/upstream response body',errorBody||'(empty response body)');throw new Error('The game HTML could not be loaded through NOVADECK (HTTP '+actualResponse.status+'). '+errorBody);}
     html=await actualResponse.text();
-    if(!/<html[\\s>]|<!doctype\\s+html/i.test(html))throw new Error('The game source did not return an HTML game page.');
+    if(!/<html[\s>]|<!doctype\s+html/i.test(html))throw new Error('The game source did not return an HTML game page.');
     assetBase=proxyBase;
   }else{
     gameMessage('Loading the repository game files…');

@@ -240,7 +240,7 @@ async function mountGameHtml(html,baseUrl,generation){
   const base=document.createElement('base');base.href=baseUrl;document.head.insertBefore(base,document.head.firstChild);gameBaseElement=base;
   document.title=(currentGame&&currentGame.name?currentGame.name+' — ':'')+'NOVADECK';
   // Install game styles in the real document head. They are removed on close.
-  parsed.head.querySelectorAll('style,link[rel~="stylesheet"][href"]').forEach(node=>{
+  parsed.head.querySelectorAll('style,link[rel~="stylesheet"][href]').forEach(node=>{
     const clone=node.cloneNode(true);
     if(clone.tagName==='LINK')clone.href=new URL(clone.getAttribute('href'),baseUrl).href;
     addGameHeadNode(clone);

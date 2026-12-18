@@ -2813,6 +2813,135 @@ export default {
         );
 
       }
+
+    // PERSISTENT CHAT API. D1 stores all messages and relationships.
+    if (url.pathname.startsWith('/chat/') && url.pathname !== '/chat/connect') {
+      const user = await currentUser(request, url, env);
+      if (!user) return json({ error: 'Please sign in to NOVADECK.' }, 401, cors);
+      if (!env.DB) return json({ error: 'D1 database binding DB is missing.' }, 503, cors);
+      const now = Math.floor(Date.now() / 1000);
+      const body = ['POST','PUT','PATCH'].includes(request.method) ? await request.json().catch(() => ({})) : {};
+      const pair = (a,b) => [String(a),String(b)].sort();
+      const makeDm = async otherId => {
+        const [a,b] = pair(user.id,otherId);
+        const friendship = await env.DB.prepare('SELECT 1 AS ok FROM friendships WHERE user_low_id = ? AND user_high_id = ?').bind(a,b).first();
+        if (!friendship) throw new Error('You can only message accepted friends.');
+        const id = 'dm_' + a + '_' + b;
+        await env.DB.prepare("INSERT OR IGNORE INTO conversations (id,type,created_at,updated_at) VALUES (?,'direct',?,?)").bind(id,now,now).run();
+        await env.DB.batch([
+          env.DB.prepare('INSERT OR IGNORE INTO conversation_members (conversation_id,user_id,joined_at,last_read_at) VALUES (?,?,?,?)').bind(id,a,now,now),
+          env.DB.prepare('INSERT OR IGNORE INTO conversation_members (conversation_id,user_id,joined_at,last_read_at) VALUES (?,?,?,?)').bind(id,b,now,now)
+        ]);
+        return id;
+      };
+      const publicId = 'public_lobby';
+      await env.DB.prepare("INSERT OR IGNORE INTO conversations (id,type,created_at,updated_at) VALUES (?,'public',?,?)").bind(publicId,now,now).run();
+
+      if (url.pathname === '/chat/bootstrap' && request.method === 'GET') {
+        const [friends,incoming,outgoing,conversations] = await Promise.all([
+          env.DB.prepare("SELECT u.id,u.username FROM friendships f JOIN users u ON u.id=CASE WHEN f.user_low_id=? THEN f.user_high_id ELSE f.user_low_id END WHERE (f.user_low_id=? OR f.user_high_id=?) AND u.status='active' ORDER BY u.username").bind(user.id,user.id,user.id).all(),
+          env.DB.prepare("SELECT r.id,r.created_at,u.id AS user_id,u.username FROM friend_requests r JOIN users u ON u.id=r.sender_id WHERE r.receiver_id=? AND r.status='pending' ORDER BY r.created_at DESC").bind(user.id).all(),
+          env.DB.prepare("SELECT r.id,r.created_at,u.id AS user_id,u.username FROM friend_requests r JOIN users u ON u.id=r.receiver_id WHERE r.sender_id=? AND r.status='pending' ORDER BY r.created_at DESC").bind(user.id).all(),
+          env.DB.prepare("SELECT c.id,c.updated_at,u.id AS peer_id,u.username AS peer_username,(SELECT body FROM messages m WHERE m.conversation_id=c.id ORDER BY m.id DESC LIMIT 1) AS last_message,(SELECT COUNT(*) FROM messages m WHERE m.conversation_id=c.id AND m.sender_id!=? AND m.id>COALESCE((SELECT MAX(rm.id) FROM messages rm WHERE rm.conversation_id=c.id AND rm.created_at<=COALESCE(cm.last_read_at,0)),0)) AS unread FROM conversation_members cm JOIN conversations c ON c.id=cm.conversation_id JOIN conversation_members other ON other.conversation_id=c.id AND other.user_id!=cm.user_id JOIN users u ON u.id=other.user_id WHERE cm.user_id=? AND c.type='direct' ORDER BY c.updated_at DESC").bind(user.id,user.id).all()
+        ]);
+        return json({user:{id:user.id,username:user.username},friends:friends.results||[],incoming:incoming.results||[],outgoing:outgoing.results||[],conversations:conversations.results||[],publicConversationId:publicId},200,cors);
+      }
+
+      if (url.pathname === '/chat/users' && request.method === 'GET') {
+        const q=String(url.searchParams.get('q')||'').trim().slice(0,24);
+        if(q.length<2)return json({users:[]},200,cors);
+        const rows=await env.DB.prepare("SELECT id,username FROM users WHERE status='active' AND id!=? AND username LIKE ? ORDER BY username LIMIT 12").bind(user.id,'%'+q+'%').all();
+        return json({users:rows.results||[]},200,cors);
+      }
+
+      if (url.pathname === '/chat/friend-requests' && request.method === 'POST') {
+        const targetId=String(body.userId||'');
+        if(!targetId||targetId===user.id)return json({error:'Choose another user.'},400,cors);
+        const target=await env.DB.prepare("SELECT id FROM users WHERE id=? AND status='active'").bind(targetId).first();
+        if(!target)return json({error:'Account not found.'},404,cors);
+        const [a,b]=pair(user.id,targetId);
+        const existingFriend=await env.DB.prepare('SELECT 1 AS ok FROM friendships WHERE user_low_id=? AND user_high_id=?').bind(a,b).first();
+        if(existingFriend)return json({error:'You are already friends.'},409,cors);
+        const prior=await env.DB.prepare("SELECT id,sender_id,receiver_id,status FROM friend_requests WHERE (sender_id=? AND receiver_id=?) OR (sender_id=? AND receiver_id=?) ORDER BY created_at DESC LIMIT 1").bind(user.id,targetId,targetId,user.id).first();
+        if(prior&&prior.status==='pending'){
+          if(prior.sender_id===targetId){
+            await env.DB.prepare("UPDATE friend_requests SET status='accepted',updated_at=? WHERE id=?").bind(now,prior.id).run();
+            await env.DB.prepare('INSERT OR IGNORE INTO friendships (user_low_id,user_high_id,created_at) VALUES (?,?,?)').bind(a,b,now).run();
+            const dm='dm_'+a+'_'+b;
+            await env.DB.prepare("INSERT OR IGNORE INTO conversations (id,type,created_at,updated_at) VALUES (?,'direct',?,?)").bind(dm,now,now).run();
+            await env.DB.batch([env.DB.prepare('INSERT OR IGNORE INTO conversation_members (conversation_id,user_id,joined_at,last_read_at) VALUES (?,?,?,?)').bind(dm,a,now,now),env.DB.prepare('INSERT OR IGNORE INTO conversation_members (conversation_id,user_id,joined_at,last_read_at) VALUES (?,?,?,?)').bind(dm,b,now,now)]);
+            return json({ok:true,accepted:true},200,cors);
+          }
+          return json({error:'A friend request is already pending.'},409,cors);
+        }
+        await env.DB.prepare("INSERT INTO friend_requests (id,sender_id,receiver_id,status,created_at,updated_at) VALUES (?,?,?,'pending',?,?)").bind(crypto.randomUUID(),user.id,targetId,now,now).run();
+        return json({ok:true},201,cors);
+      }
+
+      const responseMatch=url.pathname.match(/^\\/chat\\/friend-requests\\/([a-f0-9-]+)\\/respond$/i);
+      if(responseMatch&&request.method==='POST'){
+        const action=String(body.action||'');
+        if(!['accept','decline'].includes(action))return json({error:'Choose accept or decline.'},400,cors);
+        const fr=await env.DB.prepare("SELECT * FROM friend_requests WHERE id=? AND receiver_id=? AND status='pending'").bind(responseMatch[1],user.id).first();
+        if(!fr)return json({error:'Request is no longer available.'},404,cors);
+        await env.DB.prepare('UPDATE friend_requests SET status=?,updated_at=? WHERE id=?').bind(action==='accept'?'accepted':'declined',now,fr.id).run();
+        if(action==='accept'){
+          const [a,b]=pair(fr.sender_id,fr.receiver_id);
+          await env.DB.prepare('INSERT OR IGNORE INTO friendships (user_low_id,user_high_id,created_at) VALUES (?,?,?)').bind(a,b,now).run();
+          const dm='dm_'+a+'_'+b;
+          await env.DB.prepare("INSERT OR IGNORE INTO conversations (id,type,created_at,updated_at) VALUES (?,'direct',?,?)").bind(dm,now,now).run();
+          await env.DB.batch([env.DB.prepare('INSERT OR IGNORE INTO conversation_members (conversation_id,user_id,joined_at,last_read_at) VALUES (?,?,?,?)').bind(dm,a,now,now),env.DB.prepare('INSERT OR IGNORE INTO conversation_members (conversation_id,user_id,joined_at,last_read_at) VALUES (?,?,?,?)').bind(dm,b,now,now)]);
+        }
+        return json({ok:true},200,cors);
+      }
+
+      if(url.pathname==='/chat/dm/open'&&request.method==='POST'){
+        const other=String(body.userId||'');
+        if(!other||other===user.id)return json({error:'Choose a friend.'},400,cors);
+        try{return json({ok:true,conversationId:await makeDm(other)},200,cors);}catch(e){return json({error:e.message},403,cors);}
+      }
+
+      if(url.pathname==='/chat/public/messages'&&['GET','POST'].includes(request.method)){
+        if(request.method==='GET'){
+          const limit=Math.max(1,Math.min(80,Number(url.searchParams.get('limit'))||50));
+          const rows=await env.DB.prepare('SELECT m.id,m.sender_id,u.username,u.role,m.body,m.created_at FROM messages m JOIN users u ON u.id=m.sender_id WHERE m.conversation_id=? ORDER BY m.id DESC LIMIT ?').bind(publicId,limit).all();
+          return json({messages:(rows.results||[]).reverse()},200,cors);
+        }
+        const text=String(body.text||'').trim();
+        if(!text||text.length>1000)return json({error:'Messages must be between 1 and 1,000 characters.'},400,cors);
+        const rate=await env.DB.prepare('SELECT COUNT(*) AS n FROM messages WHERE conversation_id=? AND sender_id=? AND created_at>?').bind(publicId,user.id,now-3).first();
+        if((rate?.n||0)>=3)return json({error:'You are sending messages too quickly.'},429,cors);
+        const result=await env.DB.prepare('INSERT INTO messages (conversation_id,sender_id,body,created_at) VALUES (?,?,?,?)').bind(publicId,user.id,text,now).run();
+        await env.DB.prepare('UPDATE conversations SET updated_at=? WHERE id=?').bind(now,publicId).run();
+        return json({ok:true,id:result.meta?.last_row_id||null},201,cors);
+      }
+
+      const messagesMatch=url.pathname.match(/^\\/chat\\/conversations\\/([^/]+)\\/messages$/);
+      const readMatch=url.pathname.match(/^\\/chat\\/conversations\\/([^/]+)\\/read$/);
+      if(messagesMatch&&['GET','POST'].includes(request.method)){
+        const id=decodeURIComponent(messagesMatch[1]);
+        const member=await env.DB.prepare('SELECT 1 AS ok FROM conversation_members WHERE conversation_id=? AND user_id=?').bind(id,user.id).first();
+        if(!member)return json({error:'Conversation not found.'},404,cors);
+        if(request.method==='GET'){
+          const limit=Math.max(1,Math.min(80,Number(url.searchParams.get('limit'))||50));
+          const rows=await env.DB.prepare('SELECT m.id,m.sender_id,u.username,m.body,m.created_at FROM messages m JOIN users u ON u.id=m.sender_id WHERE m.conversation_id=? ORDER BY m.id DESC LIMIT ?').bind(id,limit).all();
+          return json({messages:(rows.results||[]).reverse()},200,cors);
+        }
+        const text=String(body.text||'').trim();
+        if(!text||text.length>1000)return json({error:'Messages must be between 1 and 1,000 characters.'},400,cors);
+        const result=await env.DB.prepare('INSERT INTO messages (conversation_id,sender_id,body,created_at) VALUES (?,?,?,?)').bind(id,user.id,text,now).run();
+        await env.DB.prepare('UPDATE conversations SET updated_at=? WHERE id=?').bind(now,id).run();
+        return json({ok:true,id:result.meta?.last_row_id||null},201,cors);
+      }
+      if(readMatch&&request.method==='POST'){
+        const id=decodeURIComponent(readMatch[1]);
+        const result=await env.DB.prepare('UPDATE conversation_members SET last_read_at=? WHERE conversation_id=? AND user_id=?').bind(now,id,user.id).run();
+        if(!result.meta?.changes)return json({error:'Conversation not found.'},404,cors);
+        return json({ok:true},200,cors);
+      }
+      return json({error:'Unknown chat route.'},404,cors);
+    }
+
 // LIVE CHAT — authenticated WebSocket, no message persistence.
     if (url.pathname === '/chat/connect' && request.method === 'GET') {
       const user = await currentUser(request, url, env);

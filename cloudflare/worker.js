@@ -2379,11 +2379,21 @@ export default {
         if (suppliedToken && (extension === 'html' || extension === 'htm') && upstream.ok) {
           let html = await upstream.text();
           const registrationPattern = /navigator\.serviceWorker\.register\(\s*(['"])sw\.js\1\s*,\s*(\{\s*scope:\s*(['"])\.\/\3\s*\})\s*\)/;
-          html = html.replace(registrationPattern, (match, quote, options) =>
-            'navigator.serviceWorker.register(' +
-            JSON.stringify('sw.js?token=' + encodeURIComponent(suppliedToken)) +
-            ', ' + options + ').then(reg => { history.replaceState(null, "", location.pathname + location.hash); return reg; })'
-          );
+          let registrationUpdated = false;
+          html = html.replace(registrationPattern, (match, quote, options) => {
+            registrationUpdated = true;
+            return 'navigator.serviceWorker.register(' +
+              JSON.stringify('sw.js?token=' + encodeURIComponent(suppliedToken)) +
+              ', ' + options + ').then(reg => { history.replaceState(null, "", location.pathname + location.hash); return reg; })';
+          });
+          if (!registrationUpdated) {
+            return new Response('This game entry page uses an unsupported service-worker launcher.', {
+              status: 502,
+              headers
+            });
+          }
+          headers.delete('content-length');
+          headers.delete('content-range');
           return new Response(request.method === 'HEAD' ? null : html, {
             status: upstream.status,
             statusText: upstream.statusText,

@@ -2378,7 +2378,7 @@ export default {
         // active service worker loads the game's actual files from CFG.base.
         if (suppliedToken && (extension === 'html' || extension === 'htm') && upstream.ok) {
           let html = await upstream.text();
-          const registrationPattern = /navigator\\.serviceWorker\\.register\\(\\s*(['"])sw\\.js\\1\\s*,\\s*(\\{\\s*scope:\\s*(['"])\\.\\/\\3\\s*\\})\\s*\\)/;
+          const registrationPattern = /navigator\.serviceWorker\.register\(\s*(['"])sw\.js\1\s*,\s*(\{\s*scope:\s*(['"])\.\/\3\s*\})\s*\)/;
           html = html.replace(registrationPattern, (match, quote, options) =>
             'navigator.serviceWorker.register(' +
             JSON.stringify('sw.js?token=' + encodeURIComponent(suppliedToken)) +

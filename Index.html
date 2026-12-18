@@ -69,7 +69,42 @@ function showMessage(text,bad){$('authMessage').textContent=text;$('authMessage'
 function setAuthMode(reg){registerMode=reg;$('authTitle').textContent=reg?'Create your account.':'Welcome back.';$('authSub').textContent=reg?'An invitation code is required to register.':'Sign in to continue to your library.';$('inviteField').classList.toggle('hidden',!reg);$('inviteCode').required=reg;$('authSubmit').textContent=reg?'Create account':'Sign in';$('switchAuth').textContent=reg?'Already have an account? Sign in':'Need an account? Create one';$('password').autocomplete=reg?'new-password':'current-password';$('authMessage').classList.add('hidden');}
 $('switchAuth').onclick=()=>setAuthMode(!registerMode);
 function makeBlankShell(blank){if(!blank||blank.closed)return null;try{blank.document.open();blank.document.write('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Opening NOVADECK…</title><style>html,body{margin:0;width:100%;height:100%;background:#15181e;color:#edf0f5;font:14px system-ui}body{display:grid;place-items:center}#boot{opacity:.8}iframe{display:block;width:100%;height:100%;border:0;background:#15181e}</style></head><body><div id="boot">Opening NOVADECK…</div></body></html>');blank.document.close();return blank;}catch(e){return null;}}
-function showAppInBlank(blank){if(!blank||blank.closed)return;try{const p=readTabPrefs();const frame=blank.document.createElement('iframe');frame.setAttribute('allow','autoplay; fullscreen; gamepad; clipboard-read; clipboard-write');frame.setAttribute('allowfullscreen','');frame.src=NOVADECK_APP_URL||window.location.href;frame.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;background:#15181e';blank.document.documentElement.style.cssText='margin:0;width:100%;height:100%;overflow:hidden';blank.document.body.style.cssText='margin:0;width:100%;height:100%;overflow:hidden';blank.document.body.replaceChildren(frame);applyTabPrefs(blank.document,p);frame.addEventListener('load',()=>{applyTabPrefs(blank.document,p);setTimeout(()=>{try{window.close();}catch(e){}},350);});setTimeout(()=>{try{applyTabPrefs(blank.document,p);}catch(_){}},500);}catch(e){try{blank.document.body.textContent='NOVADECK could not open in this tab. Please allow pop-ups and try again.';}catch(_){} }}
+function showAppInBlank(blank){
+  if(!blank||blank.closed)return false;
+  try{
+    const prefs=readTabPrefs();
+    const frame=blank.document.createElement('iframe');
+    frame.setAttribute('title','NOVADECK');
+    frame.setAttribute('allow','autoplay; fullscreen; gamepad; clipboard-read; clipboard-write');
+    frame.setAttribute('allowfullscreen','');
+    frame.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;background:#15181e';
+    blank.document.documentElement.style.cssText='margin:0;width:100%;height:100%;overflow:hidden';
+    blank.document.body.style.cssText='margin:0;width:100%;height:100%;overflow:hidden';
+    blank.document.body.replaceChildren(frame);
+    applyTabPrefs(blank.document,prefs);
+    // Attach the load handler before assigning src so a fast response cannot
+    // race past it. The original tab may only close if the browser permits it.
+    frame.addEventListener('load',()=>{
+      applyTabPrefs(blank.document,prefs);
+      setTimeout(()=>{
+        try{window.close();}catch(_){}
+        // Browsers intentionally refuse to close tabs that the user opened
+        // manually. Give a clear fallback instead of silently leaving the old app.
+        setTimeout(()=>{
+          if(!window.closed){
+            document.title='NOVADECK opened in a new tab';
+            document.body.innerHTML='<main style="min-height:100vh;display:grid;place-items:center;background:#15181e;color:#edf0f5;font:16px system-ui;text-align:center;padding:24px"><div><h2>NOVADECK is open in the new tab.</h2><p>You can close this original tab now.</p></div></main>';
+          }
+        },250);
+      },500);
+    },{once:true});
+    frame.src=NOVADECK_APP_URL||window.location.href;
+    return true;
+  }catch(e){
+    try{blank.document.body.textContent='NOVADECK could not open in this tab. Please allow pop-ups and try again.';}catch(_){}
+    return false;
+  }
+}
 $('authForm').onsubmit=async e=>{e.preventDefault();$('authSubmit').disabled=true;let blank=null;if(!registerMode&&prefOn(AUTO_BLANK_KEY)){blank=makeBlankShell(window.open('about:blank','_blank'));}try{const body={username:$('username').value.trim(),password:$('password').value};let r;if(registerMode){body.inviteCode=$('inviteCode').value.trim();r=await callApi('POST','/auth/register',body);if(r.status>=300)throw Error(r.data.error||'Registration failed.');setAuthMode(false);showMessage('Account created. Please sign in.',false);}else{r=await callApi('POST','/auth/login',body);if(r.status>=300)throw Error(r.data.error||'Sign-in failed.');token=r.data.token;localStorage.setItem('novadeck_token',token);currentUser=r.data.user;await enterApp();if(prefOn(AUTO_BLANK_KEY)){if(blank)showAppInBlank(blank);else alert('Your browser blocked the NOVADECK tab. Allow pop-ups for this site, then sign in again.');}}}catch(err){if(blank&&!blank.closed)blank.close();showMessage(err.message,true);}finally{$('authSubmit').disabled=false;}};
 async function enterApp(){if(!currentUser){const r=await callApi('GET','/auth/me');if(r.status>=300)throw Error(r.data.error||'Session expired.');currentUser=r.data.user||r.data;}if(!currentUser||!currentUser.username){const r=await callApi('GET','/auth/me');currentUser=r.data.user||r.data;}if(!currentUser)throw Error('Could not load account.');$('authView').classList.add('hidden');$('appView').classList.remove('hidden');$('userBadge').textContent=currentUser.username;$('helloName').textContent=', '+currentUser.username;$('adminNav').classList.toggle('hidden',currentUser.role!=='admin');$('gameDebugToggle').classList.toggle('hidden',currentUser.role!=='admin');if(currentUser.role==='admin'&&localStorage.getItem(GAME_DEBUG_KEY)==='true')setGameDebugVisible(true);else setGameDebugVisible(false);loadGames();initChat();if(currentUser.role==='admin')loadAdmin();}
 function logout(){token='';currentUser=null;localStorage.removeItem('novadeck_token');$('appView').classList.add('hidden');$('authView').classList.remove('hidden');closeGame();}
@@ -341,7 +376,7 @@ async function loadChatMessages(scroll){try{const path=activeChat.type==='public
 async function refreshChatMessages(){await loadChatMessages(false);}
 $('openPublicChat').onclick=openPublicChat;
 $('chatForm').onsubmit=async e=>{e.preventDefault();const input=$('chatMessageInput'),text=input.value.trim();if(!text)return;const path=activeChat.type==='public'?'/chat/public/messages':'/chat/conversations/'+encodeURIComponent(activeChat.id)+'/messages';const send=e.submitter; if(send)send.disabled=true;try{const r=await chatApi('POST',path,{text});if(r.status>=300)throw Error(r.data.error||'Message could not be sent.');input.value='';await loadChatMessages(true);await loadChatBootstrap(true);}catch(err){alert(err.message);}finally{if(send)send.disabled=false;input.focus();}};
-if(token&&prefOn(AUTO_LOGIN_KEY)){enterApp().catch(e=>{logout();showMessage(e.message,true);});}
+if(token&&prefOn(AUTO_LOGIN_KEY)){enterApp().then(()=>{if(prefOn(AUTO_BLANK_KEY))$('blankTabStatus').textContent='Your saved session was restored. Use “Open NOVADECK in about:blank now” to open a new tab; browsers block automatic pop-ups during page startup.';}).catch(e=>{logout();showMessage(e.message,true);});}
 </script>
 </body>
 </html>

@@ -2293,7 +2293,7 @@ export default {
         const suppliedToken = parts.shift() || '';
         const provider = parts.shift() || '';
         const pathParts = parts;
-        if (!pathParts.length || pathParts.some(part => !part || part === '.' || part === '..' || part.includes('/') || part.includes('\\\\') || part.includes('\\0'))) {
+        if (!pathParts.length || pathParts.some(part => !part || part === '.' || part === '..' || part.includes('/') || part.includes(String.fromCharCode(92)) || part.includes(String.fromCharCode(0)))) {
           return new Response('Game asset path is not allowed.', { status: 400, headers: cors });
         }
         const upstreamBases = {

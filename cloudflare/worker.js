@@ -2355,7 +2355,7 @@ export default {
         const swResponse = await fetch(swUrl, { cf: { cacheTtl: 300, cacheEverything: true } });
         if (!swResponse.ok) return new Response('The game source configuration was not found.', { status: 404, headers: cors });
         const swText = await swResponse.text();
-        const cfgMatch = swText.match(/const\\s+CFG\\s*=\\s*(\\{[\\s\\S]*?\\});/);
+        const cfgMatch = swText.match(/const\s+CFG\s*=\s*(\{[\s\S]*?\});/);
         if (!cfgMatch) return new Response('The game source configuration could not be read.', { status: 502, headers: cors });
         let gameConfig;
         try { gameConfig = JSON.parse(cfgMatch[1]); }

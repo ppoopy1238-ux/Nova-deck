@@ -42,7 +42,7 @@ function apiRequest(method, path, payload, token) {
 /** Reads playable game folders from slyr-games and adds their names and artwork. */
 function getGameCatalog() {
   const cache = CacheService.getScriptCache();
-  const cached = cache.get('novadeck_game_catalog_v3');
+  const cached = cache.get('novadeck_game_catalog_v4');
   if (cached) return JSON.parse(cached);
 
   const treeResponse = UrlFetchApp.fetch(GAME_REPO_TREE, {
@@ -93,23 +93,36 @@ function getGameCatalog() {
     };
   });
 
-  // Include the standalone BeamNG and Kerbal HTML entries when their exact files
-  // exist in the source repository, even though they do not use the standard SW layout.
+  // These two verified standalone entries are not standard service-worker folders.
+  // Include them explicitly from the slyr-games repository tree.
   const treePaths = {};
   tree.forEach(function(item) { if (item.type === 'blob') treePaths[item.path] = true; });
-  ['beamng', 'kerbal'].forEach(function(id) {
-    const info = byId[id];
-    if (!info || !info.path || !treePaths[info.path] ||
-        games.some(function(game) { return game.id === id; })) return;
+  const standaloneGames = [
+    { id: 'beamng', name: 'BeamNG.drive', path: 'ports/beamng/index.html',
+      image: 'https://cdn.akamai.steamstatic.com/steam/apps/284160/capsule_616x353.jpg',
+      category: 'Arcade', tags: ['Simulation', 'Driving'] },
+    { id: 'kerbal', name: 'Kerbal Space Program', path: 'ports/kerbal.html',
+      image: 'https://cdn.akamai.steamstatic.com/steam/apps/220200/capsule_616x353.jpg',
+      category: 'Arcade', tags: ['Simulation', 'Space'] }
+  ];
+  standaloneGames.forEach(function(info) {
+    if (!treePaths[info.path] || games.some(function(game) { return game.id === info.id; })) return;
     games.push({
-      id: info.id,
-      name: info.name,
-      path: info.path,
-      image: info.image,
-      category: info.category || 'Game',
-      tags: info.tags || [],
-      playable: true
+      id: info.id, name: info.name, path: info.path, image: info.image,
+      category: info.category, tags: info.tags, playable: true
     });
+  });
+
+  // Enforce the four library categories even if older metadata contains legacy genres.
+  games.forEach(function(game) {
+    const tags = (game.tags || []).map(function(tag) { return String(tag).toLowerCase(); });
+    const old = String(game.category || '').toLowerCase();
+    if (old === 'puzzle' || tags.indexOf('puzzle') !== -1) game.category = 'Puzzle';
+    else if (['adventure','horror','rpg','open world'].indexOf(old) !== -1 ||
+      tags.some(function(tag) { return ['adventure','horror','rpg','open world'].indexOf(tag) !== -1; })) game.category = 'Adventure';
+    else if (['action','shooter','half-life'].indexOf(old) !== -1 ||
+      tags.some(function(tag) { return ['action','shooter','half-life'].indexOf(tag) !== -1; })) game.category = 'Action';
+    else game.category = 'Arcade';
   });
 
   games.sort(function(a, b) { return a.name.localeCompare(b.name); });

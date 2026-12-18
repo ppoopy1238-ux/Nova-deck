@@ -1,5 +1,6 @@
 const NOVADECK_WORKER = 'https://nova-deck.ppoopy1238.workers.dev';
 const GAME_REPO_TREE = 'https://api.github.com/repos/ppoopy1238-ux/slyr-games/git/trees/main?recursive=1';
+const GAME_METADATA_URL = 'https://raw.githubusercontent.com/ppoopy1238-ux/Nova-deck/main/game-catalog.json';
 
 function doGet() {
   return HtmlService.createHtmlOutputFromFile('Index')
@@ -36,43 +37,60 @@ function apiRequest(method, path, payload, token) {
   return { status: response.getResponseCode(), data: data };
 }
 
-/** Reads public game folders from slyr-games and caches the list for six hours. */
+/** Reads playable game folders from slyr-games and adds their names and artwork. */
 function getGameCatalog() {
   const cache = CacheService.getScriptCache();
-  const cached = cache.get('novadeck_game_catalog_v1');
+  const cached = cache.get('novadeck_game_catalog_v2');
   if (cached) return JSON.parse(cached);
-  const response = UrlFetchApp.fetch(GAME_REPO_TREE, {
+
+  const treeResponse = UrlFetchApp.fetch(GAME_REPO_TREE, {
     headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'NOVADECK-Games' },
     muteHttpExceptions: true
   });
-  if (response.getResponseCode() !== 200) {
-    throw new Error('Could not read the slyr-games repository (HTTP ' + response.getResponseCode() + ').');
+  if (treeResponse.getResponseCode() !== 200) {
+    throw new Error('Could not read the slyr-games repository (HTTP ' + treeResponse.getResponseCode() + ').');
   }
-  const tree = JSON.parse(response.getContentText()).tree || [];
+
+  const metadataResponse = UrlFetchApp.fetch(GAME_METADATA_URL, {
+    headers: { 'User-Agent': 'NOVADECK-Games' }, muteHttpExceptions: true
+  });
+  if (metadataResponse.getResponseCode() !== 200) {
+    throw new Error('Could not load game names and artwork (HTTP ' + metadataResponse.getResponseCode() + ').');
+  }
+  const metadata = JSON.parse(metadataResponse.getContentText());
+  const byId = {};
+  metadata.forEach(function(game) { byId[game.id] = game; });
+
+  const tree = JSON.parse(treeResponse.getContentText()).tree || [];
   const folders = {};
   tree.forEach(function(item) {
     if (item.type !== 'blob' || !item.path.startsWith('ports/')) return;
     const parts = item.path.split('/');
     if (parts.length < 3) return;
     const slug = parts[1];
-    if (!folders[slug]) folders[slug] = { slug: slug, entry: false, serviceWorker: false };
-    if (parts.length === 3 && /^(index|main)\.html?$/i.test(parts[2])) {
+    if (!folders[slug]) folders[slug] = { entry: false, serviceWorker: false };
+    if (parts.length === 3 && /^(index|main)\\.html?$/i.test(parts[2])) {
       folders[slug].entry = true;
       folders[slug].entryFile = parts[2];
     }
     if (parts.length === 3 && parts[2] === 'sw.js') folders[slug].serviceWorker = true;
   });
-  const games = Object.keys(folders).map(function(slug) {
-    const g = folders[slug];
+
+  const games = Object.keys(folders).filter(function(slug) {
+    return folders[slug].entry && folders[slug].serviceWorker && byId[slug];
+  }).map(function(slug) {
+    const info = byId[slug];
     return {
       id: slug,
-      name: slug.replace(/[-_]+/g, ' ').replace(/\b\w/g, function(c) { return c.toUpperCase(); }),
-      path: 'ports/' + slug + '/' + (g.entryFile || 'index.html'),
-      playable: g.entry && g.serviceWorker
+      name: info.name,
+      path: 'ports/' + slug + '/' + folders[slug].entryFile,
+      image: info.image,
+      category: info.category || 'Game',
+      playable: true
     };
-  }).filter(function(g) { return g.playable; })
-    .sort(function(a, b) { return a.name.localeCompare(b.name); });
-  cache.put('novadeck_game_catalog_v1', JSON.stringify(games), 21600);
+  }).sort(function(a, b) { return a.name.localeCompare(b.name); });
+
+  cache.put('novadeck_game_catalog_v2', JSON.stringify(games), 21600);
   return games;
 }
 

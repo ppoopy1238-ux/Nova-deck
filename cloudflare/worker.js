@@ -1104,11 +1104,11 @@ async function ensureBootstrapAdmin(env) {
 
 
 
-  if (!username || password.length < 10) {
+  if (!username || password.length < 6) {
 
     throw new Error(
 
-      'Set ADMIN_USERNAME and a strong ADMIN_PASSWORD (10+ characters) in Worker secrets before first login.'
+      'Set ADMIN_USERNAME and a ADMIN_PASSWORD (at least 6 characters) in Worker secrets before first login.'
 
     );
 
@@ -1444,11 +1444,11 @@ export default {
 
 
 
-        if (password.length < 10 || password.length > 200) {
+        if (password.length < 6 || password.length > 200) {
 
           return json({
 
-            error: 'Password must be at least 10 characters.'
+            error: 'Password must be at least 6 characters.'
 
           }, 400, cors);
 

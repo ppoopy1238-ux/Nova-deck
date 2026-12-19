@@ -1931,7 +1931,16 @@ export default {
       return json({ users: result.results || [] }, 200, cors);
 
     }
-// Invitation list
+// Clear all currently active invitation codes.
+    if (url.pathname === '/admin/invites' && request.method === 'DELETE') {
+      const now = Math.floor(Date.now() / 1000);
+      const result = await env.DB.prepare("UPDATE invites SET revoked = 1, code_value = NULL WHERE revoked = 0 AND uses < max_uses AND (expires_at IS NULL OR expires_at > ?)").bind(now).run();
+      const cleared = result.meta?.changes || 0;
+      await audit(env, admin.id, admin.username, 'invites.cleared', `${cleared} active invitation code(s) revoked`);
+      return json({ ok: true, cleared }, 200, cors);
+    }
+
+    // Invitation list
     if (url.pathname === '/admin/invites' && request.method === 'GET') {
 
       const result = await env.DB.prepare(
@@ -2008,9 +2017,9 @@ export default {
 
         code,
 
-        maxUses,
+        maxUses: 1,
 
-        expiresAt: now + days * 86400
+        expiresAt: null
 
       }, 201, cors);
 
@@ -2122,6 +2131,14 @@ export default {
       return json({ ok: true, deleted: target.username }, 200, cors);
     }
 
+    // Clear recent login activity while preserving the separate administrator audit trail.
+    if (url.pathname === '/admin/logs' && request.method === 'DELETE') {
+      const result = await env.DB.prepare('DELETE FROM login_events').run();
+      const cleared = result.meta?.changes || 0;
+      await audit(env, admin.id, admin.username, 'login_logs.cleared', `${cleared} login record(s) cleared`);
+      return json({ ok: true, cleared }, 200, cors);
+    }
+
     // Login activity
     if (url.pathname === '/admin/logs' && request.method === 'GET') {
       const result = await env.DB.prepare(`
@@ -2183,7 +2200,42 @@ export default {
       return json({ audit: result.results || [] }, 200, cors);
 
     }
-// Site settings
+// Admin-only public chat channel configuration.
+    if (url.pathname === '/admin/chat/channels' && request.method === 'GET') {
+      const row = await env.DB.prepare("SELECT value FROM settings WHERE key = 'chatChannels'").first();
+      let channels = [{slug:'community',name:'community'}];
+      try {
+        const parsed = JSON.parse(row?.value || '[]');
+        if (Array.isArray(parsed)) channels = parsed.filter(x => x && /^[a-z0-9-]{2,32}$/.test(String(x.slug||'')) && /^[a-zA-Z0-9][a-zA-Z0-9 _-]{1,31}$/.test(String(x.name||'')));
+      } catch (_) {}
+      if (!channels.some(x => x.slug === 'community')) channels.unshift({slug:'community',name:'community'});
+      return json({channels},200,cors);
+    }
+
+    if (url.pathname === '/admin/chat/channels' && request.method === 'PUT') {
+      const body = await request.json().catch(() => ({}));
+      const names = Array.isArray(body.channels) ? body.channels : [];
+      if (names.length > 30) return json({error:'You can create up to 30 public channels.'},400,cors);
+      const channels = [{slug:'community',name:'community'}];
+      const seen = new Set(['community']);
+      for (const value of names) {
+        const name = String(value && value.name ? value.name : value || '').trim().replace(/^#+/,'');
+        if (!name) continue;
+        if (name.length < 2 || name.length > 32 || !/^[a-zA-Z0-9][a-zA-Z0-9 _-]*$/.test(name)) {
+          return json({error:'Channel names must be 2–32 characters and use letters, numbers, spaces, dashes or underscores.'},400,cors);
+        }
+        const slug = name.toLowerCase().replace(/[ _]+/g,'-').replace(/-+/g,'-');
+        if (!/^[a-z0-9-]{2,32}$/.test(slug)) return json({error:'That channel name cannot be used.'},400,cors);
+        if (seen.has(slug)) continue;
+        seen.add(slug);
+        channels.push({slug,name:name.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase())});
+      }
+      await env.DB.prepare("INSERT INTO settings (key,value) VALUES ('chatChannels',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value").bind(JSON.stringify(channels)).run();
+      await audit(env,admin.id,admin.username,'chat.channels_updated',channels.map(x=>'#'+x.name).join(', '));
+      return json({ok:true,channels},200,cors);
+    }
+
+    // Site settings
     if (url.pathname === '/admin/settings' && request.method === 'GET') {
 
       const result = await env.DB.prepare(
@@ -2838,6 +2890,17 @@ export default {
       };
       const publicId = 'public_lobby';
       await env.DB.prepare("INSERT OR IGNORE INTO conversations (id,type,created_at,updated_at) VALUES (?,'public',?,?)").bind(publicId,now,now).run();
+      const channelSetting = await env.DB.prepare("SELECT value FROM settings WHERE key = 'chatChannels'").first();
+      let configuredChannels = [{slug:'community',name:'community'}];
+      try {
+        const parsed = JSON.parse(channelSetting?.value || '[]');
+        if (Array.isArray(parsed)) configuredChannels = parsed.filter(x => x && /^[a-z0-9-]{2,32}$/.test(String(x.slug||'')) && /^[a-zA-Z0-9][a-zA-Z0-9 _-]{1,31}$/.test(String(x.name||'')));
+      } catch (_) {}
+      if (!configuredChannels.some(x => x.slug === 'community')) configuredChannels.unshift({slug:'community',name:'community'});
+      for (const channel of configuredChannels) {
+        const conversationId = channel.slug === 'community' ? publicId : 'channel_' + channel.slug;
+        await env.DB.prepare("INSERT OR IGNORE INTO conversations (id,type,created_at,updated_at) VALUES (?,'public',?,?)").bind(conversationId,now,now).run();
+      }
 
       if (url.pathname === '/chat/bootstrap' && request.method === 'GET') {
         const [friends,incoming,outgoing,conversations] = await Promise.all([
@@ -2846,7 +2909,27 @@ export default {
           env.DB.prepare("SELECT r.id,r.created_at,u.id AS user_id,u.username FROM friend_requests r JOIN users u ON u.id=r.receiver_id WHERE r.sender_id=? AND r.status='pending' ORDER BY r.created_at DESC").bind(user.id).all(),
           env.DB.prepare("SELECT c.id,c.updated_at,u.id AS peer_id,u.username AS peer_username,(SELECT body FROM messages m WHERE m.conversation_id=c.id ORDER BY m.id DESC LIMIT 1) AS last_message,(SELECT COUNT(*) FROM messages m WHERE m.conversation_id=c.id AND m.sender_id!=? AND m.id>COALESCE((SELECT MAX(rm.id) FROM messages rm WHERE rm.conversation_id=c.id AND rm.created_at<=COALESCE(cm.last_read_at,0)),0)) AS unread FROM conversation_members cm JOIN conversations c ON c.id=cm.conversation_id JOIN conversation_members other ON other.conversation_id=c.id AND other.user_id!=cm.user_id JOIN users u ON u.id=other.user_id WHERE cm.user_id=? AND c.type='direct' ORDER BY c.updated_at DESC").bind(user.id,user.id).all()
         ]);
-        return json({user:{id:user.id,username:user.username},friends:friends.results||[],incoming:incoming.results||[],outgoing:outgoing.results||[],conversations:conversations.results||[],publicConversationId:publicId},200,cors);
+        return json({user:{id:user.id,username:user.username},friends:friends.results||[],incoming:incoming.results||[],outgoing:outgoing.results||[],conversations:conversations.results||[],channels:configuredChannels,publicConversationId:publicId},200,cors);
+      }
+
+      const channelMessageMatch = url.pathname.match(/^\/chat\/channels\/([a-z0-9-]+)\/messages$/);
+      if (channelMessageMatch && ['GET','POST'].includes(request.method)) {
+        const slug = channelMessageMatch[1];
+        const channel = configuredChannels.find(x => x.slug === slug);
+        if (!channel) return json({error:'That chat channel does not exist.'},404,cors);
+        const conversationId = slug === 'community' ? publicId : 'channel_' + slug;
+        if (request.method === 'GET') {
+          const limit = Math.max(1,Math.min(80,Number(url.searchParams.get('limit'))||50));
+          const rows = await env.DB.prepare('SELECT m.id,m.sender_id,u.username,u.role,m.body,m.created_at FROM messages m JOIN users u ON u.id=m.sender_id WHERE m.conversation_id=? ORDER BY m.id DESC LIMIT ?').bind(conversationId,limit).all();
+          return json({messages:(rows.results||[]).reverse()},200,cors);
+        }
+        const text = String(body.text||'').trim();
+        if (!text || text.length > 1000) return json({error:'Messages must be between 1 and 1,000 characters.'},400,cors);
+        const rate = await env.DB.prepare('SELECT COUNT(*) AS n FROM messages WHERE conversation_id=? AND sender_id=? AND created_at>?').bind(conversationId,user.id,now-3).first();
+        if ((rate?.n||0) >= 3) return json({error:'You are sending messages too quickly.'},429,cors);
+        await env.DB.prepare('INSERT INTO messages (conversation_id,sender_id,body,created_at) VALUES (?,?,?,?)').bind(conversationId,user.id,text,now).run();
+        await env.DB.prepare('UPDATE conversations SET updated_at=? WHERE id=?').bind(now,conversationId).run();
+        return json({ok:true},201,cors);
       }
 
       if (url.pathname === '/chat/users' && request.method === 'GET') {

@@ -347,7 +347,58 @@ async function launchGame(id){
     console.error('NOVADECK game loader:',e);
   }
 }
-async function loadAdmin(){const box=$('adminContent');try{const [o,u,i,l]=await Promise.all([callApi('GET','/admin/overview'),callApi('GET','/admin/users'),callApi('GET','/admin/invites'),callApi('GET','/admin/logs')]);[o,u,i,l].forEach(r=>{if(r.status>=300)throw Error(r.data.error||'Admin request failed.');});const stats=o.data;box.innerHTML='<div class="stats">'+[['Users',stats.users],['Active',stats.active],['Suspended',stats.suspended],['Invites',stats.invites],['Logins · 24h',stats.logins24h]].map(x=>'<div class="stat"><span class="muted">'+x[0]+'</span><b>'+x[1]+'</b></div>').join('')+'</div><div class="adminbox"><h3>Create invitation</h3><div class="row"><input id="inviteMax" type="number" min="1" max="100" value="1"><button class="primary" id="makeInvite">Generate code</button><span id="inviteResult"></span></div></div><div class="adminbox"><h3>Accounts</h3><div id="userRows"></div></div><div class="adminbox"><h3>Recent login activity</h3><div id="loginRows"></div></div>';const users=u.data.users||u.data||[];$('userRows').innerHTML=users.map(x=>'<div class="row"><b>'+escapeHtml(x.username)+'</b><span class="muted">'+escapeHtml(x.role)+' · '+escapeHtml(x.status)+'</span>'+(x.role==='user'?'<button class="smallbtn" data-delete-user="'+escapeHtml(x.id)+'" data-username="'+escapeHtml(x.username)+'">Delete account</button>':'<span class="muted">Protected admin</span>')+'</div>').join('')||'No accounts returned.';document.querySelectorAll('[data-delete-user]').forEach(b=>b.onclick=async()=>{const username=b.dataset.username;if(!confirm('Permanently delete the account "'+username+'"? This cannot be undone.'))return; b.disabled=true;try{const r=await callApi('DELETE','/admin/users/'+encodeURIComponent(b.dataset.deleteUser));if(r.status>=300)throw Error(r.data.error||'Could not delete account.');await loadAdmin();}catch(e){alert(e.message);b.disabled=false;}});const logs=l.data.logs||l.data.events||l.data||[];$('loginRows').innerHTML=Array.isArray(logs)?logs.slice(0,12).map(x=>'<div class="row">'+escapeHtml(x.username||'Unknown')+' <span class="muted">'+(x.success?'Successful':'Failed')+'</span></div>').join(''):'No login events.';$('makeInvite').onclick=async()=>{try{const n=Math.max(1,Math.min(100,Number($('inviteMax').value)||1));const r=await callApi('POST','/admin/invites',{maxUses:n});if(r.status>=300)throw Error(r.data.error);$('inviteResult').textContent= r.data.code||r.data.inviteCode||JSON.stringify(r.data);loadAdmin();}catch(e){$('inviteResult').textContent=e.message;}};}catch(e){box.innerHTML='<div class="notice error">'+escapeHtml(e.message)+'</div>';}}
+async function loadAdmin(){
+ const box=$('adminContent');
+ try{
+  const [o,u,i,l]=await Promise.all([
+   callApi('GET','/admin/overview'),
+   callApi('GET','/admin/users'),
+   callApi('GET','/admin/invites'),
+   callApi('GET','/admin/logs')
+  ]);
+  [o,u,i,l].forEach(r=>{if(r.status>=300)throw Error(r.data.error||'Admin request failed.');});
+  const stats=o.data;
+  box.innerHTML='<div class="stats">'+[['Users',stats.users],['Active',stats.active],['Suspended',stats.suspended],['Invites',stats.invites],['Logins · 24h',stats.logins24h]].map(x=>'<div class="stat"><span class="muted">'+x[0]+'</span><b>'+x[1]+'</b></div>').join('')+'</div>'+
+   '<div class="adminbox"><h3>Create invitation</h3><p class="muted">New codes are saved here until they are used or expire. Each code can be redeemed once.</p><div class="row"><button class="primary" id="makeInvite">Generate code</button><span id="inviteResult" class="muted" aria-live="polite"></span></div></div>'+
+   '<div class="adminbox"><h3>Active invitation codes</h3><p class="muted">Unused codes appear here. A code is removed automatically after it is redeemed or expires.</p><div id="activeInviteRows"><div class="chat-empty">Loading active codes…</div></div></div>'+
+   '<div class="adminbox"><h3>Accounts</h3><div id="userRows"></div></div>'+
+   '<div class="adminbox"><h3>Recent login activity</h3><div id="loginRows"></div></div>';
+  const invites=i.data.invites||[];
+  $('activeInviteRows').innerHTML=invites.length?invites.map(x=>{
+   const expiry=x.expires_at?new Date(Number(x.expires_at)*1000).toLocaleString():'Never';
+   const code=x.code_value;
+   return '<div class="row" style="border-bottom:1px solid var(--line);padding:9px 0">'+
+    '<code style="font-size:14px;letter-spacing:1px">'+(code?escapeHtml(code):'••••-'+escapeHtml(x.code_hint||'????')+' (older code; full code unavailable)')+'</code>'+
+    '<span class="muted">'+Number(x.uses||0)+'/'+Number(x.max_uses||1)+' uses · Expires '+escapeHtml(expiry)+'</span>'+
+    (code?'<button class="smallbtn" data-copy-invite="'+escapeHtml(code)+'">Copy</button>':'')+
+    '</div>';
+  }).join(''):'<div class="chat-empty">No active invitation codes. Generate one above.</div>';
+  document.querySelectorAll('[data-copy-invite]').forEach(b=>b.onclick=async()=>{
+   try{await navigator.clipboard.writeText(b.dataset.copyInvite);b.textContent='Copied!';setTimeout(()=>b.textContent='Copy',1400);}
+   catch(e){alert('Copy failed. Select and copy the code manually.');}
+  });
+  const users=u.data.users||u.data||[];
+  $('userRows').innerHTML=users.map(x=>'<div class="row"><b>'+escapeHtml(x.username)+'</b><span class="muted">'+escapeHtml(x.role)+' · '+escapeHtml(x.status)+'</span>'+(x.role==='user'?'<button class="smallbtn" data-delete-user="'+escapeHtml(x.id)+'" data-username="'+escapeHtml(x.username)+'">Delete account</button>':'<span class="muted">Protected admin</span>')+'</div>').join('')||'No accounts returned.';
+  document.querySelectorAll('[data-delete-user]').forEach(b=>b.onclick=async()=>{
+   const username=b.dataset.username;
+   if(!confirm('Permanently delete the account "'+username+'"? This cannot be undone.'))return;
+   b.disabled=true;
+   try{const r=await callApi('DELETE','/admin/users/'+encodeURIComponent(b.dataset.deleteUser));if(r.status>=300)throw Error(r.data.error||'Could not delete account.');await loadAdmin();}
+   catch(e){alert(e.message);b.disabled=false;}
+  });
+  const logs=l.data.logs||l.data.events||l.data||[];
+  $('loginRows').innerHTML=Array.isArray(logs)?logs.slice(0,12).map(x=>'<div class="row">'+escapeHtml(x.username||'Unknown')+' <span class="muted">'+(x.success?'Successful':'Failed')+'</span></div>').join(''):'No login events.';
+  $('makeInvite').onclick=async()=>{
+   const button=$('makeInvite');button.disabled=true;$('inviteResult').textContent='Generating…';
+   try{
+    const r=await callApi('POST','/admin/invites',{maxUses:1});
+    if(r.status>=300)throw Error(r.data.error||'Could not generate invitation.');
+    $('inviteResult').textContent='Created: '+(r.data.code||'');
+    await loadAdmin();
+   }catch(e){$('inviteResult').textContent=e.message;button.disabled=false;}
+  };
+ }catch(e){box.innerHTML='<div class="notice error">'+escapeHtml(e.message)+'</div>';}
+}
 
 let chatData={friends:[],incoming:[],outgoing:[],conversations:[]};
 let activeChat={type:'public',id:'public_lobby'};

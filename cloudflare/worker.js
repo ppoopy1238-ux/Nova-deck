@@ -1546,7 +1546,7 @@ export default {
 
         await env.DB.prepare(
 
-          "UPDATE invites SET uses = uses + 1 WHERE id = ?"
+          "UPDATE invites SET uses = uses + 1, code_value = NULL WHERE id = ?"
 
         ).bind(invite.id).run();
 
@@ -1952,9 +1952,7 @@ export default {
 
 
 
-      const maxUses = Math.max(1, Math.min(100, Number(body.maxUses) || 1));
-
-      const days = Math.max(1, Math.min(365, Number(body.days) || 7));
+      // Invitation codes are single-use and remain active until redeemed.
 
 
 
@@ -1990,7 +1988,7 @@ export default {
 
         1,
 
-        now + days * 86400,
+        null,
 
         now
 
@@ -2000,7 +1998,7 @@ export default {
 
       await audit(env, admin.id, admin.username, 'invite.created',
 
-        `Uses=${maxUses}; days=${days}`);
+        'Single-use invitation created; no expiry');
 
 
 

@@ -1936,9 +1936,9 @@ export default {
 
       const result = await env.DB.prepare(
 
-        "SELECT id, code_hint, uses, max_uses, expires_at, revoked, created_at FROM invites ORDER BY created_at DESC LIMIT 100"
+        "SELECT id, code_value, code_hint, uses, max_uses, expires_at, revoked, created_at FROM invites WHERE revoked = 0 AND uses < max_uses AND (expires_at IS NULL OR expires_at > ?) ORDER BY created_at DESC LIMIT 100"
 
-      ).all();
+      ).bind(Math.floor(Date.now() / 1000)).all();
 
 
 
@@ -1974,7 +1974,7 @@ export default {
 
       await env.DB.prepare(
 
-        "INSERT INTO invites (id, code_hash, code_hint, created_by, max_uses, uses, expires_at, revoked, created_at) VALUES (?, ?, ?, ?, ?, 0, ?, 0, ?)"
+        "INSERT INTO invites (id, code_hash, code_value, code_hint, created_by, max_uses, uses, expires_at, revoked, created_at) VALUES (?, ?, ?, ?, ?, ?, 0, ?, 0, ?)"
 
       ).bind(
 
@@ -1982,11 +1982,13 @@ export default {
 
         await sha256Hex(code),
 
+        code,
+
         code.slice(-4),
 
         admin.id,
 
-        maxUses,
+        1,
 
         now + days * 86400,
 

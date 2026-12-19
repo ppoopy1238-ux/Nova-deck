@@ -16,6 +16,7 @@ CREATE TABLE IF NOT EXISTS users (
 CREATE TABLE IF NOT EXISTS invites (
   id TEXT PRIMARY KEY,
   code_hash TEXT NOT NULL UNIQUE,
+  code_value TEXT,
   code_hint TEXT NOT NULL,
   created_by TEXT,
   max_uses INTEGER NOT NULL DEFAULT 1,
